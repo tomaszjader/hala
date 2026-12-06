@@ -1,3 +1,5 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
@@ -5,7 +7,29 @@ import { defineConfig } from "vite";
 export default defineConfig({
   // GitHub Actions supplies /hala/; local development works at the root.
   base: process.env.SITE_BASE_PATH || "/",
-  plugins: [react()],
+  plugins: [react(), {
+    name: "language-entry-pages",
+    apply: "build",
+    closeBundle() {
+      const output = resolve("dist");
+      const source = readFileSync(resolve(output, "index.html"), "utf8");
+      const locales = {
+        en: {title: "HALA. Become a shepherd in the Tatras", description: "Trade the daily rush for the rhythm of the mountains. Discover shepherding, tradition and life in the Tatra pastures.", locale: "en_GB", noscript: "Enable JavaScript to discover shepherding in the Tatras."},
+        fr: {title: "HALA. Devenez berger dans les Tatras", description: "Remplacez l’agitation du quotidien par le rythme des montagnes. Découvrez le pastoralisme, les traditions et la vie dans les alpages des Tatras.", locale: "fr_FR", noscript: "Activez JavaScript pour découvrir le pastoralisme dans les Tatras."}
+      };
+      for (const [language, meta] of Object.entries(locales)) {
+        const document = source.replace('<html lang="pl">', `<html lang="${language}">`)
+          .replace(/<title>.*?<\/title>/, `<title>${meta.title}</title>`)
+          .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*"/g, `$1${meta.title}"`)
+          .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g, `$1${meta.description}"`)
+          .replace('content="pl_PL"', `content="${meta.locale}"`)
+          .replace(/(rel="canonical" href="|property="og:url" content=")https:\/\/tomaszjader.github.io\/hala\//g, `$1https://tomaszjader.github.io/hala/${language}/`)
+          .replace(/<noscript>.*?<\/noscript>/, `<noscript>${meta.noscript}</noscript>`);
+        mkdirSync(resolve(output, language), {recursive: true});
+        writeFileSync(resolve(output, language, "index.html"), document);
+      }
+    }
+  }],
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },

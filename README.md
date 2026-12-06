@@ -47,3 +47,7 @@ Oryginały robocze, dawne generacje, zrzuty ekranu i zależności lokalne nie s�
 ## Wersja angielska na Netlify
 
 `/en` i `/en/` otwierają angielską wersję strony. Parametr `?lang=en` również wymusza angielski, a `?lang=pl` polski. Bez wyboru języka strona główna pozostaje po polsku. Przekierowania w `netlify.toml` obsługują bezpośrednie wejście i odświeżanie `/en`.
+
+## Wersja francuska
+
+Francuski jest dostępny pod `/fr/` i przez `?lang=fr`. Stopka pozwala przełączać PL / EN / FR. Budowanie tworzy osobne dokumenty `en/index.html` i `fr/index.html`, aby bezpośrednie wejścia działały także na GitHub Pages. Francuska wersja obejmuje treści, etykiety, błędy formularza, szkic e-maila i metadane. Formularz nadal jedynie przygotowuje wiadomość do samodzielnego wysłania.

@@ -18,3 +18,14 @@
   from = "/en/"
   to = "/index.html"
   status = 200
+
+# French routes also work in previews and on refresh.
+[[redirects]]
+  from = "/fr"
+  to = "/fr/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/fr/"
+  to = "/fr/index.html"
+  status = 200
