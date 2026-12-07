@@ -202,7 +202,7 @@ const chinese: Record<string, string> = {
   "Lato na Podhalu / wizualizacja": "波德哈莱之夏 / 示意图",
   "HALA. / BLISKO TEGO, CO WAŻNE": "HALA. / 贴近重要之事",
   "MOŻE TO TWOJA DROGA?": "这会是你的道路吗？",
-  "Góry czekają.": "群山正在等待。",
+  "Góry czekają.": "群山等你。",
   "A Ty?": "你呢？",
   "Przygotuj wiadomość wyrażającą zainteresowanie pasterstwem. Otworzymy ją w Twoim programie pocztowym.": "准备一封表达牧羊兴趣的邮件。我们会在你的邮件应用中打开它。",
   "Twoje imię": "姓名",
