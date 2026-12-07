@@ -29,3 +29,14 @@
   from = "/fr/"
   to = "/fr/index.html"
   status = 200
+
+# Chinese direct entries and refreshes.
+[[redirects]]
+  from = "/zh"
+  to = "/zh/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/zh/"
+  to = "/zh/index.html"
+  status = 200

@@ -51,3 +51,7 @@ Oryginały robocze, dawne generacje, zrzuty ekranu i zależności lokalne nie s�
 ## Wersja francuska
 
 Francuski jest dostępny pod `/fr/` i przez `?lang=fr`. Stopka pozwala przełączać PL / EN / FR. Budowanie tworzy osobne dokumenty `en/index.html` i `fr/index.html`, aby bezpośrednie wejścia działały także na GitHub Pages. Francuska wersja obejmuje treści, etykiety, błędy formularza, szkic e-maila i metadane. Formularz nadal jedynie przygotowuje wiadomość do samodzielnego wysłania.
+
+## Wersja chińska
+
+Chiński uproszczony (`zh-Hans`) jest dostępny pod `/zh/` oraz przez `?lang=zh`. Stopka łączy PL / EN / FR / 简体中文. Budowanie tworzy `zh/index.html` z chińskimi metadanymi dla bezpośrednich wejść i odświeżeń na GitHub Pages i Netlify. Przetłumaczono treści, etykiety, komunikaty formularza oraz szkic e-maila.

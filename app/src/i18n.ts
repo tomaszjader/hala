@@ -1,9 +1,9 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const path = window.location.pathname.replace(/\/$/, "");
 const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-export type Language = "pl" | "en" | "fr";
-export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr"
-  ? requestedLanguage : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
+export type Language = "pl" | "en" | "fr" | "zh";
+export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh"
+  ? requestedLanguage : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
 export const isEnglish = language === "en";
 export const languageUrl = (locale: Language) => `${base}/${locale === "pl" ? "" : locale + "/"}`;
 const english: Record<string, string> = {
@@ -152,18 +152,93 @@ const french: Record<string, string> = {
   "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "Remplacez l’agitation du quotidien par le rythme des montagnes. Découvrez la vie de berger dans les alpages des Tatras.",
   "Wybierz język": "Choisir la langue"
 };
-export const t = (polish: string): string => language === "pl" ? polish : (language === "fr" ? french : english)[polish] ?? polish;
+const chinese: Record<string, string> = {
+  "Odkryj tę drogę": "探索这条道路",
+  "Hala. Strona główna": "Hala，首页",
+  "Film o życiu na tatrzańskiej hali": "关于塔特拉山高山牧场生活的影片",
+  "POCZUJ TĘ PRZESTRZEŃ": "感受这片天地",
+  "Każdy krok": "每一步",
+  "bliżej ": "更亲近",
+  "natury.": "自然。",
+  "Lato na hali. W rytmie stada.": "牧场之夏，与羊群同节奏。",
+  "Podaj imię, aby przygotować wiadomość.": "请输入姓名以准备邮件。",
+  "Podaj poprawny adres e-mail.": "请输入有效的电子邮箱地址。",
+  "Zainteresowanie pasterstwem w Tatrach": "咨询塔特拉山牧羊工作",
+  "Nawigacja główna": "主导航",
+  "O zawodzie": "了解牧羊",
+  "Codzienność": "日常生活",
+  "Jak zacząć": "如何开始",
+  "Dołącz do nas": "加入我们",
+  "Zamknij menu": "关闭菜单",
+  "Otwórz menu": "打开菜单",
+  "TATRY / PODHALE / TRADYCJA": "塔特拉山 / 波德哈莱 / 传统",
+  "Więcej niż praca": "不只是一份工作",
+  "Nie każdy dzień musi wyglądać ": "让每一天都",
+  "tak samo.": "有所不同。",
+  "Poranki z widokiem na szczyty. Stado, które znasz po głosie. Wiedza przekazywana przez pokolenia. Pasterstwo to życie bliżej tego, co naprawdę ważne.": "清晨远眺群峰，听声音就能认出自己的羊群，学习代代相传的知识。牧羊，让生活更贴近真正重要的事物。",
+  "Zobacz, jak wygląda dzień": "了解牧场的一天",
+  "Ilustracyjny kadr pasterza w stroju podhalańskim przy owcach na słonecznej letniej hali": "夏日阳光下，身穿波德哈莱传统服饰的牧羊人与羊群的示意图",
+  "01 / CODZIENNOŚĆ NA HALI": "01 / 牧场日常",
+  "TWÓJ NOWY RYTM": "你的全新节奏",
+  "Życie, które czuć wszystkimi zmysłami.": "用所有感官感受生活。",
+  "Świeże powietrze o świcie, dźwięk dzwonków, smak tradycji. Każdy dzień stawia nowe wyzwania i daje coś, czego nie znajdziesz za biurkiem.": "黎明时清新的空气、羊铃的声音、传统的滋味。每一天都有新的挑战，也有办公桌前无法体验的收获。",
+  "Praca na świeżym powietrzu": "在户外工作",
+  "Bliskość gór i przyrody": "亲近群山与自然",
+  "Rzemiosło z pokolenia na pokolenie": "代代相传的技艺",
+  "Tu rytm dnia": "在这里，每天的节奏",
+  "wyznacza ": "由它决定：",
+  "stado.": "羊群。",
+  "WYPAS. OPIEKA. CODZIENNA OBECNOŚĆ.": "放牧、照料、每天相伴。",
+  "OD CIEKAWOŚCI DO PIERWSZEJ HALI": "从好奇到第一次走进牧场",
+  "Każda przygoda ma swój początek.": "每一段旅程都有起点。",
+  "Nie musisz znać wszystkich tajników wypasu. Najważniejsze są ciekawość, szacunek do zwierząt i gotowość do nauki.": "你不必一开始就懂得放牧的全部诀窍。最重要的是好奇心、尊重动物，以及愿意学习。",
+  "Odkryj pasterstwo": "了解牧羊生活",
+  "Poznaj rytm sezonu, górskie zwyczaje i realia codziennej pracy.": "了解季节的节奏、山区传统和日常工作的实际情况。",
+  "Porozmawiaj z praktykami": "与牧羊人交流",
+  "Zapytaj o wymagania, doświadczenie i możliwości przyuczenia.": "询问工作要求、所需经验和学习机会。",
+  "Postaw pierwszy krok": "迈出第一步",
+  "Poszukaj sezonowej okazji do nauki u doświadczonego bacy.": "寻找季节性的学习机会，向经验丰富的牧羊师傅请教。",
+  "Ilustracyjny widok słonecznej letniej hali ze ścieżką, owcami i drewnianą bacówką": "阳光下的夏季高山牧场示意图，画面中有小径、羊群和木制牧羊小屋",
+  "Lato na Podhalu / wizualizacja": "波德哈莱之夏 / 示意图",
+  "HALA. / BLISKO TEGO, CO WAŻNE": "HALA. / 贴近重要之事",
+  "MOŻE TO TWOJA DROGA?": "这会是你的道路吗？",
+  "Góry czekają.": "群山正在等待。",
+  "A Ty?": "你呢？",
+  "Przygotuj wiadomość wyrażającą zainteresowanie pasterstwem. Otworzymy ją w Twoim programie pocztowym.": "准备一封表达牧羊兴趣的邮件。我们会在你的邮件应用中打开它。",
+  "Twoje imię": "姓名",
+  "Jak masz na imię?": "你怎么称呼？",
+  "Adres e-mail": "电子邮箱",
+  "twoj@email.pl": "you@example.com",
+  "Kilka słów o sobie": "简单介绍一下自己",
+  "(opcjonalnie)": "（选填）",
+  "Co przyciąga Cię do życia w górach?": "山间生活的什么吸引了你？",
+  "Otwórz ponownie e-mail": "再次打开邮件",
+  "Przygotuj wiadomość": "准备邮件",
+  "Wiadomość została przygotowana w programie pocztowym. Wybierz odbiorcę i wyślij ją samodzielnie.": "邮件已在邮件应用中准备好。请选择收件人并自行发送。",
+  "To demonstracyjna strona informacyjna, nie oficjalna rekrutacja. Nie zapisujemy Twoich danych.": "这是一个概念性信息网站，并非官方招聘活动。我们不会保存你的数据。",
+  "Góry. Owce. Tradycja.": "群山、羊群、传统。",
+  "Projekt koncepcyjny. Wizualizacje i filmy AI. © ": "概念项目。AI 生成的图像与影片。© ",
+  "Powrót na górę": "返回顶部",
+  "Poznaj Tatry": "探索塔特拉山",
+  "ZAWÓD, KTÓRY MA KORZENIE": "一份根植于传统的职业",
+  "Twoje miejsce jest tutaj.": "这里，就是你的天地。",
+  "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "让群山的节奏取代日常的匆忙，了解塔特拉山高山牧场中的牧羊生活。",
+  "Wybierz język": "选择语言"
+};
+export const t = (polish: string): string => language === "pl" ? polish : (language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
 
 export function composeBody(name: string, email: string, message: string): string {
+  if (language === "zh") return `你好！\n\n我叫 ${name.trim()}，我对塔特拉山的牧羊工作感兴趣。\n我的邮箱：${email.trim()}\n\n${message.trim()}\n\n请向我提供了解牧羊人工作相关机会的信息。`;
   if (language === "fr") return `Bonjour,\n\nJe m’appelle ${name.trim()} et je m’intéresse au métier de berger dans les Tatras.\nMon e-mail : ${email.trim()}\n\n${message.trim()}\n\nMerci de m’envoyer des informations sur les possibilités de découvrir le travail d’un berger.`;
   if (language === "en") return `Hello,\n\nMy name is ${name.trim()} and I am interested in shepherding in the Tatras.\nMy email: ${email.trim()}\n\n${message.trim()}\n\nPlease send me information about opportunities to learn about a shepherd’s work.`;
   return `Dzień dobry,\n\nMam na imię ${name.trim()} i interesuje mnie pasterstwo w Tatrach.\nMój e-mail: ${email.trim()}\n\n${message.trim()}\n\nProszę o informacje o możliwości poznania pracy pasterza.`;
 }
 
-document.documentElement.lang = language;
+document.documentElement.lang = language === "zh" ? "zh-Hans" : language;
 const metadata = {
  pl: {title:"HALA. Zostań pasterzem w Tatrach",description:"Zamień pośpiech na rytm gór. Odkryj pasterstwo, tradycję i życie na tatrzańskich halach.",locale:"pl_PL"},
  en: {title:"HALA. Become a shepherd in the Tatras",description:"Trade the daily rush for the rhythm of the mountains. Discover shepherding, tradition and life in the Tatra pastures.",locale:"en_GB"},
+ zh: {"title":"HALA. 在塔特拉山成为牧羊人","description":"让群山的节奏取代日常的匆忙。探索塔特拉山的牧羊生活、传统与高山牧场。","locale":"zh_CN"},
  fr: {title:"HALA. Devenez berger dans les Tatras",description:"Remplacez l’agitation du quotidien par le rythme des montagnes. Découvrez le pastoralisme, les traditions et la vie dans les alpages des Tatras.",locale:"fr_FR"}
 }[language];
 document.title = metadata.title;

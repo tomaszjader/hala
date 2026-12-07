@@ -98,3 +98,9 @@ body{margin:0;background:#f7f2e7;color:#293a2c}
 .language-picker a:focus-visible{outline:2px solid #eddda8;outline-offset:4px}
 
 .hala-site footer{flex-wrap:wrap}
+
+/* Native CJK fonts provide complete Chinese glyphs without extra downloads. */
+html[lang=zh-Hans] .hala-site{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+html[lang=zh-Hans] .hala-site h1,html[lang=zh-Hans] .hala-site h2,html[lang=zh-Hans] .hala-site h3{font-family:inherit;letter-spacing:normal}
+html[lang=zh-Hans] .hero-journey .scroll-scrub__title{font-size:clamp(52px,7vw,112px)}
+@media(max-width:550px){html[lang=zh-Hans] .hero-journey .scroll-scrub__title{font-size:clamp(42px,11vw,62px)}}

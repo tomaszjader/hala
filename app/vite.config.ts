@@ -14,11 +14,12 @@ export default defineConfig({
       const output = resolve("dist");
       const source = readFileSync(resolve(output, "index.html"), "utf8");
       const locales = {
+        zh: {"title":"HALA. 在塔特拉山成为牧羊人","description":"让群山的节奏取代日常的匆忙。探索塔特拉山的牧羊生活、传统与高山牧场。","locale":"zh_CN","noscript":"请启用 JavaScript，了解塔特拉山的牧羊生活。"},
         en: {title: "HALA. Become a shepherd in the Tatras", description: "Trade the daily rush for the rhythm of the mountains. Discover shepherding, tradition and life in the Tatra pastures.", locale: "en_GB", noscript: "Enable JavaScript to discover shepherding in the Tatras."},
         fr: {title: "HALA. Devenez berger dans les Tatras", description: "Remplacez l’agitation du quotidien par le rythme des montagnes. Découvrez le pastoralisme, les traditions et la vie dans les alpages des Tatras.", locale: "fr_FR", noscript: "Activez JavaScript pour découvrir le pastoralisme dans les Tatras."}
       };
       for (const [language, meta] of Object.entries(locales)) {
-        const document = source.replace('<html lang="pl">', `<html lang="${language}">`)
+        const document = source.replace('<html lang="pl">', `<html lang="${language === "zh" ? "zh-Hans" : language}">`)
           .replace(/<title>.*?<\/title>/, `<title>${meta.title}</title>`)
           .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*"/g, `$1${meta.title}"`)
           .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g, `$1${meta.description}"`)
