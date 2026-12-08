@@ -55,3 +55,7 @@ Francuski jest dostępny pod `/fr/` i przez `?lang=fr`. Stopka pozwala przełąc
 ## Wersja chińska
 
 Chiński uproszczony (`zh-Hans`) jest dostępny pod `/zh/` oraz przez `?lang=zh`. Stopka łączy PL / EN / FR / 简体中文. Budowanie tworzy `zh/index.html` z chińskimi metadanymi dla bezpośrednich wejść i odświeżeń na GitHub Pages i Netlify. Przetłumaczono treści, etykiety, komunikaty formularza oraz szkic e-maila.
+
+## Wersja hiszpańska
+
+Hiszpański jest dostępny pod `/es/` oraz przez `?lang=es`. Stopka łączy pięć języków. Budowanie tworzy `es/index.html` z hiszpańskimi metadanymi dla bezpośrednich wejść i odświeżeń na GitHub Pages i Netlify. Przetłumaczono treści, etykiety, komunikaty formularza oraz szkic e-maila.

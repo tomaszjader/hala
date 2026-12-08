@@ -1,9 +1,9 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const path = window.location.pathname.replace(/\/$/, "");
 const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-export type Language = "pl" | "en" | "fr" | "zh";
-export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh"
-  ? requestedLanguage : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
+export type Language = "pl" | "en" | "fr" | "zh" | "es";
+export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh" || requestedLanguage === "es"
+  ? requestedLanguage : path === `${base}/es` ? "es" : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
 export const isEnglish = language === "en";
 export const languageUrl = (locale: Language) => `${base}/${locale === "pl" ? "" : locale + "/"}`;
 const english: Record<string, string> = {
@@ -225,9 +225,83 @@ const chinese: Record<string, string> = {
   "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "让群山的节奏取代日常的匆忙，了解塔特拉山高山牧场中的牧羊生活。",
   "Wybierz język": "选择语言"
 };
-export const t = (polish: string): string => language === "pl" ? polish : (language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
+const spanish: Record<string, string> = {
+  "Odkryj tę drogę": "Descubre este camino",
+  "Hala. Strona główna": "Hala. Inicio",
+  "Film o życiu na tatrzańskiej hali": "Una película sobre la vida en los pastos de montaña de los Tatras",
+  "POCZUJ TĘ PRZESTRZEŃ": "SIENTE ESTE ESPACIO",
+  "Każdy krok": "Cada paso",
+  "bliżej ": "más cerca de la ",
+  "natury.": "naturaleza.",
+  "Lato na hali. W rytmie stada.": "Verano en los pastos. Al ritmo del rebaño.",
+  "Podaj imię, aby przygotować wiadomość.": "Indica tu nombre para preparar el mensaje.",
+  "Podaj poprawny adres e-mail.": "Introduce una dirección de correo válida.",
+  "Zainteresowanie pasterstwem w Tatrach": "Interés por el pastoreo en los Tatras",
+  "Nawigacja główna": "Navegación principal",
+  "O zawodzie": "El oficio",
+  "Codzienność": "El día a día",
+  "Jak zacząć": "Cómo empezar",
+  "Dołącz do nas": "Únete a nosotros",
+  "Zamknij menu": "Cerrar menú",
+  "Otwórz menu": "Abrir menú",
+  "TATRY / PODHALE / TRADYCJA": "TATRAS / PODHALE / TRADICIÓN",
+  "Więcej niż praca": "Más que un trabajo",
+  "Nie każdy dzień musi wyglądać ": "Cada día puede ser ",
+  "tak samo.": "diferente.",
+  "Poranki z widokiem na szczyty. Stado, które znasz po głosie. Wiedza przekazywana przez pokolenia. Pasterstwo to życie bliżej tego, co naprawdę ważne.": "Mañanas con vistas a las cumbres. Un rebaño que reconoces por su voz. Saberes transmitidos de generación en generación. El pastoreo es vivir más cerca de lo que de verdad importa.",
+  "Zobacz, jak wygląda dzień": "Descubre un día en los pastos",
+  "Ilustracyjny kadr pasterza w stroju podhalańskim przy owcach na słonecznej letniej hali": "Ilustración de un pastor con el traje tradicional de Podhale junto a ovejas en un pasto de montaña soleado en verano",
+  "01 / CODZIENNOŚĆ NA HALI": "01 / EL DÍA A DÍA EN LOS PASTOS",
+  "TWÓJ NOWY RYTM": "TU NUEVO RITMO",
+  "Życie, które czuć wszystkimi zmysłami.": "Una vida que se siente con todos los sentidos.",
+  "Świeże powietrze o świcie, dźwięk dzwonków, smak tradycji. Każdy dzień stawia nowe wyzwania i daje coś, czego nie znajdziesz za biurkiem.": "El aire fresco al amanecer, el sonido de los cencerros, el sabor de la tradición. Cada día trae nuevos retos y algo que no encontrarás detrás de un escritorio.",
+  "Praca na świeżym powietrzu": "Trabajar al aire libre",
+  "Bliskość gór i przyrody": "Cerca de la montaña y la naturaleza",
+  "Rzemiosło z pokolenia na pokolenie": "Un oficio transmitido de generación en generación",
+  "Tu rytm dnia": "Aquí, el ritmo del día",
+  "wyznacza ": "lo marca ",
+  "stado.": "el rebaño.",
+  "WYPAS. OPIEKA. CODZIENNA OBECNOŚĆ.": "PASTOREO. CUIDADO. PRESENCIA DIARIA.",
+  "OD CIEKAWOŚCI DO PIERWSZEJ HALI": "DE LA CURIOSIDAD A TU PRIMER PASTO DE MONTAÑA",
+  "Każda przygoda ma swój początek.": "Toda aventura tiene un comienzo.",
+  "Nie musisz znać wszystkich tajników wypasu. Najważniejsze są ciekawość, szacunek do zwierząt i gotowość do nauki.": "No necesitas conocer todos los secretos del pastoreo. Lo más importante es la curiosidad, el respeto por los animales y las ganas de aprender.",
+  "Odkryj pasterstwo": "Descubre el pastoreo",
+  "Poznaj rytm sezonu, górskie zwyczaje i realia codziennej pracy.": "Conoce el ritmo de la temporada, las tradiciones de montaña y la realidad del trabajo diario.",
+  "Porozmawiaj z praktykami": "Habla con pastores",
+  "Zapytaj o wymagania, doświadczenie i możliwości przyuczenia.": "Pregunta por los requisitos, la experiencia y las oportunidades de aprendizaje.",
+  "Postaw pierwszy krok": "Da el primer paso",
+  "Poszukaj sezonowej okazji do nauki u doświadczonego bacy.": "Busca una oportunidad de temporada para aprender junto a un pastor experimentado.",
+  "Ilustracyjny widok słonecznej letniej hali ze ścieżką, owcami i drewnianą bacówką": "Ilustración de un pasto de montaña soleado en verano con un sendero, ovejas y una cabaña de pastor de madera",
+  "Lato na Podhalu / wizualizacja": "Verano en Podhale / ilustración",
+  "HALA. / BLISKO TEGO, CO WAŻNE": "HALA. / CERCA DE LO QUE IMPORTA",
+  "MOŻE TO TWOJA DROGA?": "¿Y SI ESTE FUERA TU CAMINO?",
+  "Góry czekają.": "La montaña te espera.",
+  "A Ty?": "¿Y tú?",
+  "Przygotuj wiadomość wyrażającą zainteresowanie pasterstwem. Otworzymy ją w Twoim programie pocztowym.": "Prepara un mensaje para expresar tu interés por el pastoreo. Lo abriremos en tu aplicación de correo.",
+  "Twoje imię": "Tu nombre",
+  "Jak masz na imię?": "¿Cómo te llamas?",
+  "Adres e-mail": "Correo electrónico",
+  "twoj@email.pl": "tu@ejemplo.com",
+  "Kilka słów o sobie": "Unas palabras sobre ti",
+  "(opcjonalnie)": "(opcional)",
+  "Co przyciąga Cię do życia w górach?": "¿Qué te atrae de la vida en la montaña?",
+  "Otwórz ponownie e-mail": "Volver a abrir el correo",
+  "Przygotuj wiadomość": "Preparar mensaje",
+  "Wiadomość została przygotowana w programie pocztowym. Wybierz odbiorcę i wyślij ją samodzielnie.": "El mensaje está listo en tu aplicación de correo. Elige un destinatario y envíalo tú mismo.",
+  "To demonstracyjna strona informacyjna, nie oficjalna rekrutacja. Nie zapisujemy Twoich danych.": "Esta es una página informativa conceptual, no una convocatoria oficial de empleo. No guardamos tus datos.",
+  "Góry. Owce. Tradycja.": "Montañas. Ovejas. Tradición.",
+  "Projekt koncepcyjny. Wizualizacje i filmy AI. © ": "Proyecto conceptual. Imágenes y vídeos generados por IA. © ",
+  "Powrót na górę": "Volver arriba",
+  "Poznaj Tatry": "Descubre los Tatras",
+  "ZAWÓD, KTÓRY MA KORZENIE": "UN OFICIO CON RAÍCES",
+  "Twoje miejsce jest tutaj.": "Tu lugar está aquí.",
+  "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "Cambia las prisas del día a día por el ritmo de la montaña. Descubre la vida de pastor en los pastos de los Tatras.",
+  "Wybierz język": "Elegir idioma"
+};
+export const t = (polish: string): string => language === "pl" ? polish : (language === "es" ? spanish : language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
 
 export function composeBody(name: string, email: string, message: string): string {
+  if (language === "es") return `Hola:\n\nMe llamo ${name.trim()} y me interesa el pastoreo en los Tatras.\nMi correo: ${email.trim()}\n\n${message.trim()}\n\nMe gustaría recibir información sobre las oportunidades para conocer el trabajo de pastor.`;
   if (language === "zh") return `你好！\n\n我叫 ${name.trim()}，我对塔特拉山的牧羊工作感兴趣。\n我的邮箱：${email.trim()}\n\n${message.trim()}\n\n请向我提供了解牧羊人工作相关机会的信息。`;
   if (language === "fr") return `Bonjour,\n\nJe m’appelle ${name.trim()} et je m’intéresse au métier de berger dans les Tatras.\nMon e-mail : ${email.trim()}\n\n${message.trim()}\n\nMerci de m’envoyer des informations sur les possibilités de découvrir le travail d’un berger.`;
   if (language === "en") return `Hello,\n\nMy name is ${name.trim()} and I am interested in shepherding in the Tatras.\nMy email: ${email.trim()}\n\n${message.trim()}\n\nPlease send me information about opportunities to learn about a shepherd’s work.`;
@@ -239,6 +313,7 @@ const metadata = {
  pl: {title:"HALA. Zostań pasterzem w Tatrach",description:"Zamień pośpiech na rytm gór. Odkryj pasterstwo, tradycję i życie na tatrzańskich halach.",locale:"pl_PL"},
  en: {title:"HALA. Become a shepherd in the Tatras",description:"Trade the daily rush for the rhythm of the mountains. Discover shepherding, tradition and life in the Tatra pastures.",locale:"en_GB"},
  zh: {"title":"HALA. 在塔特拉山成为牧羊人","description":"让群山的节奏取代日常的匆忙。探索塔特拉山的牧羊生活、传统与高山牧场。","locale":"zh_CN"},
+ es: {"title":"HALA. Hazte pastor en los Tatras","description":"Cambia las prisas por el ritmo de la montaña. Descubre el pastoreo, la tradición y la vida en los pastos de los Tatras.","locale":"es_ES"},
  fr: {title:"HALA. Devenez berger dans les Tatras",description:"Remplacez l’agitation du quotidien par le rythme des montagnes. Découvrez le pastoralisme, les traditions et la vie dans les alpages des Tatras.",locale:"fr_FR"}
 }[language];
 document.title = metadata.title;

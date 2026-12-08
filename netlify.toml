@@ -40,3 +40,14 @@
   from = "/zh/"
   to = "/zh/index.html"
   status = 200
+
+# Spanish direct entries and refreshes.
+[[redirects]]
+  from = "/es"
+  to = "/es/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/es/"
+  to = "/es/index.html"
+  status = 200
