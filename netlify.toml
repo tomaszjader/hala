@@ -51,3 +51,14 @@
   from = "/es/"
   to = "/es/index.html"
   status = 200
+
+# Portuguese direct entries and refreshes.
+[[redirects]]
+  from = "/pt"
+  to = "/pt/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/pt/"
+  to = "/pt/index.html"
+  status = 200

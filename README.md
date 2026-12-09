@@ -59,3 +59,7 @@ Chiński uproszczony (`zh-Hans`) jest dostępny pod `/zh/` oraz przez `?lang=zh`
 ## Wersja hiszpańska
 
 Hiszpański jest dostępny pod `/es/` oraz przez `?lang=es`. Stopka łączy pięć języków. Budowanie tworzy `es/index.html` z hiszpańskimi metadanymi dla bezpośrednich wejść i odświeżeń na GitHub Pages i Netlify. Przetłumaczono treści, etykiety, komunikaty formularza oraz szkic e-maila.
+
+## Wersja portugalska
+
+Portugalski europejski (`pt-PT`) jest dostępny pod `/pt/` oraz przez `?lang=pt`. Stopka łączy sześć języków. Budowanie tworzy `pt/index.html` z portugalskimi metadanymi dla bezpośrednich wejść i odświeżeń na GitHub Pages i Netlify. Przetłumaczono treści, etykiety, komunikaty formularza oraz szkic e-maila.
