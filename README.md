@@ -62,4 +62,8 @@ Hiszpański jest dostępny pod `/es/` oraz przez `?lang=es`. Stopka łączy pię
 
 ## Wersja portugalska
 
-Portugalski europejski (`pt-PT`) jest dostępny pod `/pt/` oraz przez `?lang=pt`. Stopka łączy sześć języków. Budowanie tworzy `pt/index.html` z portugalskimi metadanymi dla bezpośrednich wejść i odświeżeń na GitHub Pages i Netlify. Przetłumaczono treści, etykiety, komunikaty formularza oraz szkic e-maila.
+Portugalski europejski (`pt-PT`) jest dostępny pod `/pt/` oraz przez `?lang=pt`. Budowanie tworzy `pt/index.html` z portugalskimi metadanymi dla bezpośrednich wejść i odświeżeń na GitHub Pages i Netlify. Przetłumaczono treści, etykiety, komunikaty formularza oraz szkic e-maila.
+
+## Wersja rosyjska
+
+Rosyjski (`ru`) jest dostępny pod `/ru/` oraz przez `?lang=ru`. Budowanie tworzy `ru/index.html` z rosyjskimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila. Stopka łączy wszystkie siedem wersji językowych.

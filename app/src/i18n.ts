@@ -1,9 +1,9 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const path = window.location.pathname.replace(/\/$/, "");
 const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-export type Language = "pl" | "en" | "fr" | "zh" | "es" | "pt";
-export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh" || requestedLanguage === "es" || requestedLanguage === "pt"
-  ? requestedLanguage : path === `${base}/pt` ? "pt" : path === `${base}/es` ? "es" : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
+export type Language = "pl" | "en" | "fr" | "zh" | "es" | "pt" | "ru";
+export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh" || requestedLanguage === "es" || requestedLanguage === "pt" || requestedLanguage === "ru"
+  ? requestedLanguage : path === `${base}/ru` ? "ru" : path === `${base}/pt` ? "pt" : path === `${base}/es` ? "es" : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
 export const isEnglish = language === "en";
 export const languageUrl = (locale: Language) => `${base}/${locale === "pl" ? "" : locale + "/"}`;
 const english: Record<string, string> = {
@@ -371,9 +371,83 @@ const portuguese: Record<string, string> = {
   "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "Troque a pressa do dia a dia pelo ritmo das montanhas. Descubra a vida de pastor nas pastagens dos Tatras.",
   "Wybierz język": "Escolher idioma"
 };
-export const t = (polish: string): string => language === "pl" ? polish : (language === "pt" ? portuguese : language === "es" ? spanish : language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
+const russian: Record<string, string> = {
+  "Odkryj tę drogę": "Узнайте больше",
+  "Hala. Strona główna": "HALA. Главная",
+  "Film o życiu na tatrzańskiej hali": "Фильм о жизни на горном пастбище в Татрах",
+  "POCZUJ TĘ PRZESTRZEŃ": "ПОЧУВСТВУЙТЕ ПРОСТОР",
+  "Każdy krok": "С каждым шагом",
+  "bliżej ": "ближе к ",
+  "natury.": "природе.",
+  "Lato na hali. W rytmie stada.": "Лето на пастбище. В ритме стада.",
+  "Podaj imię, aby przygotować wiadomość.": "Укажите имя, чтобы подготовить письмо.",
+  "Podaj poprawny adres e-mail.": "Введите действительный адрес электронной почты.",
+  "Zainteresowanie pasterstwem w Tatrach": "Интерес к пастушьему ремеслу в Татрах",
+  "Nawigacja główna": "Основная навигация",
+  "O zawodzie": "О ремесле",
+  "Codzienność": "Будни пастуха",
+  "Jak zacząć": "С чего начать",
+  "Dołącz do nas": "Присоединяйтесь",
+  "Zamknij menu": "Закрыть меню",
+  "Otwórz menu": "Открыть меню",
+  "TATRY / PODHALE / TRADYCJA": "ТАТРЫ / ПОДГАЛЬЕ / ТРАДИЦИИ",
+  "Więcej niż praca": "Больше, чем работа",
+  "Nie każdy dzień musi wyglądać ": "Каждый день может быть ",
+  "tak samo.": "разным.",
+  "Poranki z widokiem na szczyty. Stado, które znasz po głosie. Wiedza przekazywana przez pokolenia. Pasterstwo to życie bliżej tego, co naprawdę ważne.": "Утро с видом на вершины. Стадо, в котором узнаёшь каждую овцу по голосу. Знания, которые передают из поколения в поколение. Жизнь пастуха помогает быть ближе к тому, что действительно важно.",
+  "Zobacz, jak wygląda dzień": "Узнайте, как проходит день",
+  "Ilustracyjny kadr pasterza w stroju podhalańskim przy owcach na słonecznej letniej hali": "Иллюстрация пастуха в традиционном подгальском костюме рядом с овцами на залитом солнцем летнем пастбище",
+  "01 / CODZIENNOŚĆ NA HALI": "01 / БУДНИ НА ПАСТБИЩЕ",
+  "TWÓJ NOWY RYTM": "ВАШ НОВЫЙ РИТМ",
+  "Życie, które czuć wszystkimi zmysłami.": "Жизнь, которую ощущаешь всеми чувствами.",
+  "Świeże powietrze o świcie, dźwięk dzwonków, smak tradycji. Każdy dzień stawia nowe wyzwania i daje coś, czego nie znajdziesz za biurkiem.": "Свежий воздух на рассвете, звон колокольчиков, вкус традиций. Каждый день приносит новые задачи и впечатления, которых не получишь за рабочим столом.",
+  "Praca na świeżym powietrzu": "Работа на свежем воздухе",
+  "Bliskość gór i przyrody": "Близость к горам и природе",
+  "Rzemiosło z pokolenia na pokolenie": "Ремесло из поколения в поколение",
+  "Tu rytm dnia": "Здесь ритм дня",
+  "wyznacza ": "задаёт ",
+  "stado.": "стадо.",
+  "WYPAS. OPIEKA. CODZIENNA OBECNOŚĆ.": "ВЫПАС. ЗАБОТА. КАЖДЫЙ ДЕНЬ РЯДОМ.",
+  "OD CIEKAWOŚCI DO PIERWSZEJ HALI": "ОТ ПЕРВОГО ИНТЕРЕСА ДО ВЫХОДА НА ПАСТБИЩЕ",
+  "Każda przygoda ma swój początek.": "У каждого приключения есть начало.",
+  "Nie musisz znać wszystkich tajników wypasu. Najważniejsze są ciekawość, szacunek do zwierząt i gotowość do nauki.": "Осваивать все тонкости выпаса можно постепенно. Главное — любопытство, уважение к животным и готовность учиться.",
+  "Odkryj pasterstwo": "Познакомьтесь с ремеслом",
+  "Poznaj rytm sezonu, górskie zwyczaje i realia codziennej pracy.": "Узнайте, как устроен пастбищный сезон, какие обычаи живут в горах и из чего складывается рабочий день.",
+  "Porozmawiaj z praktykami": "Поговорите с пастухами",
+  "Zapytaj o wymagania, doświadczenie i możliwości przyuczenia.": "Спросите, какой опыт требуется и где можно научиться ремеслу.",
+  "Postaw pierwszy krok": "Сделайте первый шаг",
+  "Poszukaj sezonowej okazji do nauki u doświadczonego bacy.": "Поищите возможность поучиться у опытного пастуха в сезон выпаса.",
+  "Ilustracyjny widok słonecznej letniej hali ze ścieżką, owcami i drewnianą bacówką": "Иллюстрация солнечного летнего пастбища с тропой, овцами и деревянной пастушьей хижиной",
+  "Lato na Podhalu / wizualizacja": "Лето в Подгалье / иллюстрация",
+  "HALA. / BLISKO TEGO, CO WAŻNE": "HALA. / БЛИЖЕ К ВАЖНОМУ",
+  "MOŻE TO TWOJA DROGA?": "МОЖЕТ, ЭТО ВАШ ПУТЬ?",
+  "Góry czekają.": "Горы ждут.",
+  "A Ty?": "А вы?",
+  "Przygotuj wiadomość wyrażającą zainteresowanie pasterstwem. Otworzymy ją w Twoim programie pocztowym.": "Подготовьте письмо о том, почему вас интересует пастушье ремесло. Оно откроется в вашей почтовой программе.",
+  "Twoje imię": "Ваше имя",
+  "Jak masz na imię?": "Как вас зовут?",
+  "Adres e-mail": "Электронная почта",
+  "twoj@email.pl": "name@example.com",
+  "Kilka słów o sobie": "Несколько слов о себе",
+  "(opcjonalnie)": "(необязательно)",
+  "Co przyciąga Cię do życia w górach?": "Что вас привлекает в жизни в горах?",
+  "Otwórz ponownie e-mail": "Открыть письмо снова",
+  "Przygotuj wiadomość": "Подготовить письмо",
+  "Wiadomość została przygotowana w programie pocztowym. Wybierz odbiorcę i wyślij ją samodzielnie.": "Черновик готов в вашей почтовой программе. Выберите получателя и отправьте письмо самостоятельно.",
+  "To demonstracyjna strona informacyjna, nie oficjalna rekrutacja. Nie zapisujemy Twoich danych.": "Это демонстрационный информационный сайт. Официальный набор не проводится. Мы не сохраняем ваши данные.",
+  "Góry. Owce. Tradycja.": "Горы. Овцы. Традиции.",
+  "Projekt koncepcyjny. Wizualizacje i filmy AI. © ": "Концептуальный проект. Изображения и видео созданы с помощью ИИ. © ",
+  "Powrót na górę": "Вернуться наверх",
+  "Poznaj Tatry": "Откройте для себя Татры",
+  "ZAWÓD, KTÓRY MA KORZENIE": "РЕМЕСЛО С ГЛУБОКИМИ КОРНЯМИ",
+  "Twoje miejsce jest tutaj.": "Ваше место здесь.",
+  "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "Смените повседневную спешку на ритм гор. Узнайте, как живут пастухи на горных пастбищах Татр.",
+  "Wybierz język": "Выбрать язык"
+};
+export const t = (polish: string): string => language === "pl" ? polish : (language === "ru" ? russian : language === "pt" ? portuguese : language === "es" ? spanish : language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
 
 export function composeBody(name: string, email: string, message: string): string {
+  if (language === "ru") return `Здравствуйте!\n\nМеня зовут ${name.trim()}. Я интересуюсь пастушьим ремеслом в Татрах.\nМоя электронная почта: ${email.trim()}\n\n${message.trim()}\n\nРасскажите, пожалуйста, как можно познакомиться с работой пастуха.`;
   if (language === "pt") return `Olá,\n\nChamo-me ${name.trim()} e tenho interesse pelo pastoreio nos Tatras.\nO meu e-mail: ${email.trim()}\n\n${message.trim()}\n\nGostaria de receber informações sobre oportunidades para conhecer o trabalho de pastor.`;
   if (language === "es") return `Hola:\n\nMe llamo ${name.trim()} y me interesa el pastoreo en los Tatras.\nMi correo: ${email.trim()}\n\n${message.trim()}\n\nMe gustaría recibir información sobre las oportunidades para conocer el trabajo de pastor.`;
   if (language === "zh") return `你好！\n\n我叫 ${name.trim()}，我对塔特拉山的牧羊工作感兴趣。\n我的邮箱：${email.trim()}\n\n${message.trim()}\n\n请向我提供了解牧羊人工作相关机会的信息。`;
@@ -384,6 +458,7 @@ export function composeBody(name: string, email: string, message: string): strin
 
 document.documentElement.lang = language === "zh" ? "zh-Hans" : language === "pt" ? "pt-PT" : language;
 const metadata = {
+ ru: {"title":"HALA. Станьте пастухом в Татрах","description":"Смените спешку на ритм гор. Откройте для себя пастушье ремесло, традиции и жизнь на горных пастбищах Татр.","locale":"ru_RU"},
  pl: {title:"HALA. Zostań pasterzem w Tatrach",description:"Zamień pośpiech na rytm gór. Odkryj pasterstwo, tradycję i życie na tatrzańskich halach.",locale:"pl_PL"},
  en: {title:"HALA. Become a shepherd in the Tatras",description:"Trade the daily rush for the rhythm of the mountains. Discover shepherding, tradition and life in the Tatra pastures.",locale:"en_GB"},
  zh: {"title":"HALA. 在塔特拉山成为牧羊人","description":"让群山的节奏取代日常的匆忙。探索塔特拉山的牧羊生活、传统与高山牧场。","locale":"zh_CN"},
