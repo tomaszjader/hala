@@ -66,4 +66,8 @@ Portugalski europejski (`pt-PT`) jest dostępny pod `/pt/` oraz przez `?lang=pt`
 
 ## Wersja rosyjska
 
-Rosyjski (`ru`) jest dostępny pod `/ru/` oraz przez `?lang=ru`. Budowanie tworzy `ru/index.html` z rosyjskimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila. Stopka łączy wszystkie siedem wersji językowych.
+Rosyjski (`ru`) jest dostępny pod `/ru/` oraz przez `?lang=ru`. Budowanie tworzy `ru/index.html` z rosyjskimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila.
+
+## Wersja niemiecka
+
+Niemiecki (`de`) jest dostępny pod `/de/` oraz przez `?lang=de`. Budowanie tworzy `de/index.html` z niemieckimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila.

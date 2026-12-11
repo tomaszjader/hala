@@ -72,3 +72,14 @@
   from = "/ru/"
   to = "/ru/index.html"
   status = 200
+
+# German direct entries and refreshes.
+[[redirects]]
+  from = "/de"
+  to = "/de/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/de/"
+  to = "/de/index.html"
+  status = 200
