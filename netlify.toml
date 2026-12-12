@@ -83,3 +83,14 @@
   from = "/de/"
   to = "/de/index.html"
   status = 200
+
+# Danish direct entries and refreshes.
+[[redirects]]
+  from = "/da"
+  to = "/da/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/da/"
+  to = "/da/index.html"
+  status = 200

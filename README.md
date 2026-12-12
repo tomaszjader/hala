@@ -71,3 +71,7 @@ Rosyjski (`ru`) jest dostępny pod `/ru/` oraz przez `?lang=ru`. Budowanie tworz
 ## Wersja niemiecka
 
 Niemiecki (`de`) jest dostępny pod `/de/` oraz przez `?lang=de`. Budowanie tworzy `de/index.html` z niemieckimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila.
+
+## Wersja duńska
+
+Duński (`da`) jest dostępny pod `/da/` oraz przez `?lang=da`. Budowanie tworzy `da/index.html` z duńskimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila.
