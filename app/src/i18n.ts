@@ -1,9 +1,9 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const path = window.location.pathname.replace(/\/$/, "");
 const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-export type Language = "pl" | "en" | "fr" | "zh" | "es" | "pt" | "ru" | "de" | "da";
-export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh" || requestedLanguage === "es" || requestedLanguage === "pt" || requestedLanguage === "ru" || requestedLanguage === "de" || requestedLanguage === "da"
-  ? requestedLanguage : path === `${base}/da` ? "da" : path === `${base}/de` ? "de" : path === `${base}/ru` ? "ru" : path === `${base}/pt` ? "pt" : path === `${base}/es` ? "es" : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
+export type Language = "pl" | "en" | "fr" | "zh" | "es" | "pt" | "ru" | "de" | "da" | "sv";
+export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh" || requestedLanguage === "es" || requestedLanguage === "pt" || requestedLanguage === "ru" || requestedLanguage === "de" || requestedLanguage === "da" || requestedLanguage === "sv"
+  ? requestedLanguage : path === `${base}/sv` ? "sv" : path === `${base}/da` ? "da" : path === `${base}/de` ? "de" : path === `${base}/ru` ? "ru" : path === `${base}/pt` ? "pt" : path === `${base}/es` ? "es" : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
 export const isEnglish = language === "en";
 export const languageUrl = (locale: Language) => `${base}/${locale === "pl" ? "" : locale + "/"}`;
 const english: Record<string, string> = {
@@ -590,9 +590,83 @@ const danish: Record<string, string> = {
   "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "Byt hverdagens hastværk ud med bjergenes rytme. Oplev livet som hyrde på Tatrabjergenes græsgange.",
   "Wybierz język": "Vælg sprog"
 };
-export const t = (polish: string): string => language === "pl" ? polish : (language === "da" ? danish : language === "de" ? german : language === "ru" ? russian : language === "pt" ? portuguese : language === "es" ? spanish : language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
+const swedish: Record<string, string> = {
+  "Odkryj tę drogę": "Upptäck den här vägen",
+  "Hala. Strona główna": "HALA. Startsida",
+  "Film o życiu na tatrzańskiej hali": "En film om livet på en bergsäng i Tatrabergen",
+  "POCZUJ TĘ PRZESTRZEŃ": "KÄNN RYMDEN",
+  "Każdy krok": "Ett steg i taget",
+  "bliżej ": "närmare ",
+  "natury.": "naturen.",
+  "Lato na hali. W rytmie stada.": "Sommar på bergsängen. I flockens rytm.",
+  "Podaj imię, aby przygotować wiadomość.": "Ange ditt förnamn för att skapa ett utkast.",
+  "Podaj poprawny adres e-mail.": "Ange en giltig e-postadress.",
+  "Zainteresowanie pasterstwem w Tatrach": "Intresse för herdeyrket i Tatrabergen",
+  "Nawigacja główna": "Huvudmeny",
+  "O zawodzie": "Om yrket",
+  "Codzienność": "Vardagen",
+  "Jak zacząć": "Så kommer du igång",
+  "Dołącz do nas": "Var med",
+  "Zamknij menu": "Stäng menyn",
+  "Otwórz menu": "Öppna menyn",
+  "TATRY / PODHALE / TRADYCJA": "TATRABERGEN / PODHALE / TRADITION",
+  "Więcej niż praca": "Mer än ett jobb",
+  "Nie każdy dzień musi wyglądać ": "Ingen dag är ",
+  "tak samo.": "den andra lik.",
+  "Poranki z widokiem na szczyty. Stado, które znasz po głosie. Wiedza przekazywana przez pokolenia. Pasterstwo to życie bliżej tego, co naprawdę ważne.": "Morgnar med utsikt över topparna. En fårflock där du känner igen varje får på lätet. Kunskap som förs vidare från generation till generation. Som herde kommer du närmare det som verkligen betyder något.",
+  "Zobacz, jak wygląda dzień": "Se hur en dag ser ut",
+  "Ilustracyjny kadr pasterza w stroju podhalańskim przy owcach na słonecznej letniej hali": "Illustration av en herde i traditionell dräkt från Podhale bland fåren på en solig bergsäng om sommaren",
+  "01 / CODZIENNOŚĆ NA HALI": "01 / VARDAGEN PÅ BERGSÄNGEN",
+  "TWÓJ NOWY RYTM": "DIN NYA RYTM",
+  "Życie, które czuć wszystkimi zmysłami.": "Ett liv för alla sinnen.",
+  "Świeże powietrze o świcie, dźwięk dzwonków, smak tradycji. Każdy dzień stawia nowe wyzwania i daje coś, czego nie znajdziesz za biurkiem.": "Frisk luft i gryningen, klangen från bjällrorna och smaken av tradition. Varje dag bjuder på nya utmaningar och upplevelser som du inte hittar bakom ett skrivbord.",
+  "Praca na świeżym powietrzu": "Arbete i det fria",
+  "Bliskość gór i przyrody": "Nära bergen och naturen",
+  "Rzemiosło z pokolenia na pokolenie": "Ett hantverk som förs vidare i generationer",
+  "Tu rytm dnia": "Här sätts",
+  "wyznacza ": "dagens rytm av ",
+  "stado.": "flocken.",
+  "WYPAS. OPIEKA. CODZIENNA OBECNOŚĆ.": "BETE. OMSORG. NÄRVARO VARJE DAG.",
+  "OD CIEKAWOŚCI DO PIERWSZEJ HALI": "FRÅN NYFIKENHET TILL DIN FÖRSTA BERGSÄNG",
+  "Każda przygoda ma swój początek.": "Varje äventyr har en början.",
+  "Nie musisz znać wszystkich tajników wypasu. Najważniejsze są ciekawość, szacunek do zwierząt i gotowość do nauki.": "Du behöver inte kunna allt om fårskötsel från början. Det viktigaste är nyfikenhet, respekt för djuren och vilja att lära sig.",
+  "Odkryj pasterstwo": "Upptäck herdelivet",
+  "Poznaj rytm sezonu, górskie zwyczaje i realia codziennej pracy.": "Lär känna betessäsongens rytm, bergens traditioner och det dagliga arbetet.",
+  "Porozmawiaj z praktykami": "Prata med erfarna herdar",
+  "Zapytaj o wymagania, doświadczenie i możliwości przyuczenia.": "Fråga vad arbetet kräver, vilken erfarenhet som behövs och hur du kan lära dig yrket.",
+  "Postaw pierwszy krok": "Ta första steget",
+  "Poszukaj sezonowej okazji do nauki u doświadczonego bacy.": "Leta efter en möjlighet att lära dig av en erfaren herde under betessäsongen.",
+  "Ilustracyjny widok słonecznej letniej hali ze ścieżką, owcami i drewnianą bacówką": "Illustration av en solig bergsäng om sommaren med en stig, får och en herdestuga i trä",
+  "Lato na Podhalu / wizualizacja": "Sommar i Podhale / illustration",
+  "HALA. / BLISKO TEGO, CO WAŻNE": "HALA. / NÄRA DET SOM BETYDER NÅGOT",
+  "MOŻE TO TWOJA DROGA?": "ÄR DET HÄR DIN VÄG?",
+  "Góry czekają.": "Bergen väntar.",
+  "A Ty?": "Och du?",
+  "Przygotuj wiadomość wyrażającą zainteresowanie pasterstwem. Otworzymy ją w Twoim programie pocztowym.": "Skriv ett meddelande om ditt intresse för herdelivet. Utkastet öppnas i ditt e-postprogram.",
+  "Twoje imię": "Ditt förnamn",
+  "Jak masz na imię?": "Vad heter du?",
+  "Adres e-mail": "E-postadress",
+  "twoj@email.pl": "namn@exempel.se",
+  "Kilka słów o sobie": "Några ord om dig själv",
+  "(opcjonalnie)": "(valfritt)",
+  "Co przyciąga Cię do życia w górach?": "Vad lockar dig med livet i bergen?",
+  "Otwórz ponownie e-mail": "Öppna mejlet igen",
+  "Przygotuj wiadomość": "Skapa ett utkast",
+  "Wiadomość została przygotowana w programie pocztowym. Wybierz odbiorcę i wyślij ją samodzielnie.": "Utkastet är klart i ditt e-postprogram. Välj en mottagare och skicka mejlet själv.",
+  "To demonstracyjna strona informacyjna, nie oficjalna rekrutacja. Nie zapisujemy Twoich danych.": "Det här är en informationssida som visar ett koncept. Ingen officiell rekrytering pågår. Vi sparar inte dina uppgifter.",
+  "Góry. Owce. Tradycja.": "Berg. Får. Tradition.",
+  "Projekt koncepcyjny. Wizualizacje i filmy AI. © ": "Konceptprojekt. Bilder och filmer är skapade med AI. © ",
+  "Powrót na górę": "Tillbaka till toppen",
+  "Poznaj Tatry": "Upptäck Tatrabergen",
+  "ZAWÓD, KTÓRY MA KORZENIE": "ETT YRKE MED DJUPA RÖTTER",
+  "Twoje miejsce jest tutaj.": "Här är din plats.",
+  "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "Byt vardagens stress mot bergens rytm. Upptäck livet som herde på Tatrabergens betesmarker.",
+  "Wybierz język": "Välj språk"
+};
+export const t = (polish: string): string => language === "pl" ? polish : (language === "sv" ? swedish : language === "da" ? danish : language === "de" ? german : language === "ru" ? russian : language === "pt" ? portuguese : language === "es" ? spanish : language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
 
 export function composeBody(name: string, email: string, message: string): string {
+  if (language === "sv") return `Hej!\n\nJag heter ${name.trim()} och är intresserad av herdeyrket i Tatrabergen.\nMin e-postadress: ${email.trim()}\n\n${message.trim()}\n\nJag skulle gärna vilja veta hur jag kan lära mig mer om arbetet som herde.`;
   if (language === "da") return `Hej,\n\njeg hedder ${name.trim()}, og jeg er interesseret i hyrdelivet i Tatrabjergene.\nMin e-mailadresse: ${email.trim()}\n\n${message.trim()}\n\nJeg vil gerne vide, hvordan jeg kan lære mere om arbejdet som hyrde.`;
   if (language === "de") return `Guten Tag,\n\nich heiße ${name.trim()} und interessiere mich für die Schafhaltung in der Tatra.\nMeine E-Mail-Adresse: ${email.trim()}\n\n${message.trim()}\n\nIch würde gerne erfahren, wie ich den Beruf des Schäfers kennenlernen kann.`;
   if (language === "ru") return `Здравствуйте!\n\nМеня зовут ${name.trim()}. Я интересуюсь пастушьим ремеслом в Татрах.\nМоя электронная почта: ${email.trim()}\n\n${message.trim()}\n\nРасскажите, пожалуйста, как можно познакомиться с работой пастуха.`;
@@ -606,6 +680,7 @@ export function composeBody(name: string, email: string, message: string): strin
 
 document.documentElement.lang = language === "zh" ? "zh-Hans" : language === "pt" ? "pt-PT" : language;
 const metadata = {
+ sv: {"title":"HALA. Bli herde i Tatrabergen","description":"Byt vardagens stress mot bergens rytm. Upptäck herdelivet, traditionerna och vardagen på Tatrabergens betesmarker.","locale":"sv_SE"},
  da: {"title":"HALA. Bliv hyrde i Tatrabjergene","description":"Byt hverdagens hastværk ud med bjergenes rytme. Oplev hyrdelivet, traditionerne og hverdagen på Tatrabjergenes græsgange.","locale":"da_DK"},
  de: {"title":"HALA. Werde Schäfer in der Tatra","description":"Tausch die Hektik gegen den Rhythmus der Berge. Entdecke die Schäferei, ihre Traditionen und das Leben auf den Bergweiden der Tatra.","locale":"de_DE"},
  ru: {"title":"HALA. Станьте пастухом в Татрах","description":"Смените спешку на ритм гор. Откройте для себя пастушье ремесло, традиции и жизнь на горных пастбищах Татр.","locale":"ru_RU"},

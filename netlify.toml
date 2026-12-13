@@ -94,3 +94,14 @@
   from = "/da/"
   to = "/da/index.html"
   status = 200
+
+# Swedish direct entries and refreshes.
+[[redirects]]
+  from = "/sv"
+  to = "/sv/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/sv/"
+  to = "/sv/index.html"
+  status = 200
