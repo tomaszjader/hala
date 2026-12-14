@@ -105,3 +105,14 @@
   from = "/sv/"
   to = "/sv/index.html"
   status = 200
+
+# Finnish direct entries and refreshes.
+[[redirects]]
+  from = "/fi"
+  to = "/fi/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/fi/"
+  to = "/fi/index.html"
+  status = 200

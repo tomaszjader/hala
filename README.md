@@ -79,3 +79,7 @@ Duński (`da`) jest dostępny pod `/da/` oraz przez `?lang=da`. Budowanie tworzy
 ## Wersja szwedzka
 
 Szwedzki (`sv`) jest dostępny pod `/sv/` oraz przez `?lang=sv`. Budowanie tworzy `sv/index.html` ze szwedzkimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila.
+
+## Wersja fińska
+
+Fiński (`fi`) jest dostępny pod `/fi/` oraz przez `?lang=fi`. Budowanie tworzy `fi/index.html` z fińskimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila.

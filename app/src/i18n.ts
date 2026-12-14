@@ -1,9 +1,9 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const path = window.location.pathname.replace(/\/$/, "");
 const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-export type Language = "pl" | "en" | "fr" | "zh" | "es" | "pt" | "ru" | "de" | "da" | "sv";
-export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh" || requestedLanguage === "es" || requestedLanguage === "pt" || requestedLanguage === "ru" || requestedLanguage === "de" || requestedLanguage === "da" || requestedLanguage === "sv"
-  ? requestedLanguage : path === `${base}/sv` ? "sv" : path === `${base}/da` ? "da" : path === `${base}/de` ? "de" : path === `${base}/ru` ? "ru" : path === `${base}/pt` ? "pt" : path === `${base}/es` ? "es" : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
+export type Language = "pl" | "en" | "fr" | "zh" | "es" | "pt" | "ru" | "de" | "da" | "sv" | "fi";
+export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh" || requestedLanguage === "es" || requestedLanguage === "pt" || requestedLanguage === "ru" || requestedLanguage === "de" || requestedLanguage === "da" || requestedLanguage === "sv" || requestedLanguage === "fi"
+  ? requestedLanguage : path === `${base}/fi` ? "fi" : path === `${base}/sv` ? "sv" : path === `${base}/da` ? "da" : path === `${base}/de` ? "de" : path === `${base}/ru` ? "ru" : path === `${base}/pt` ? "pt" : path === `${base}/es` ? "es" : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
 export const isEnglish = language === "en";
 export const languageUrl = (locale: Language) => `${base}/${locale === "pl" ? "" : locale + "/"}`;
 const english: Record<string, string> = {
@@ -663,9 +663,83 @@ const swedish: Record<string, string> = {
   "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "Byt vardagens stress mot bergens rytm. Upptäck livet som herde på Tatrabergens betesmarker.",
   "Wybierz język": "Välj språk"
 };
-export const t = (polish: string): string => language === "pl" ? polish : (language === "sv" ? swedish : language === "da" ? danish : language === "de" ? german : language === "ru" ? russian : language === "pt" ? portuguese : language === "es" ? spanish : language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
+const finnish: Record<string, string> = {
+  "Odkryj tę drogę": "Tutustu tähän polkuun",
+  "Hala. Strona główna": "HALA. Etusivu",
+  "Film o życiu na tatrzańskiej hali": "Elokuva elämästä Tatran vuoristolaitumella",
+  "POCZUJ TĘ PRZESTRZEŃ": "TUNNE AVARUUS",
+  "Każdy krok": "Askel askeleelta",
+  "bliżej ": "lähemmäs ",
+  "natury.": "luontoa.",
+  "Lato na hali. W rytmie stada.": "Kesä vuoristolaitumella. Lauman rytmissä.",
+  "Podaj imię, aby przygotować wiadomość.": "Kirjoita etunimesi, jotta voit luoda viestiluonnoksen.",
+  "Podaj poprawny adres e-mail.": "Anna kelvollinen sähköpostiosoite.",
+  "Zainteresowanie pasterstwem w Tatrach": "Kiinnostus paimenen työhön Tatravuorilla",
+  "Nawigacja główna": "Päävalikko",
+  "O zawodzie": "Työstä",
+  "Codzienność": "Arki",
+  "Jak zacząć": "Näin pääset alkuun",
+  "Dołącz do nas": "Tule mukaan",
+  "Zamknij menu": "Sulje valikko",
+  "Otwórz menu": "Avaa valikko",
+  "TATRY / PODHALE / TRADYCJA": "TATRAVUORET / PODHALE / PERINNE",
+  "Więcej niż praca": "Enemmän kuin työ",
+  "Nie każdy dzień musi wyglądać ": "Jokainen päivä on ",
+  "tak samo.": "erilainen.",
+  "Poranki z widokiem na szczyty. Stado, które znasz po głosie. Wiedza przekazywana przez pokolenia. Pasterstwo to życie bliżej tego, co naprawdę ważne.": "Aamuja, joina näet vuorten huiput. Lammaslauma, josta tunnistat jokaisen lampaan äänen perusteella. Taitoja, jotka siirtyvät sukupolvelta toiselle. Paimenena elät lähempänä sitä, mikä sinulle todella merkitsee.",
+  "Zobacz, jak wygląda dzień": "Katso, millainen päivä on",
+  "Ilustracyjny kadr pasterza w stroju podhalańskim przy owcach na słonecznej letniej hali": "Kuvituskuva perinteiseen Podhalen asuun pukeutuneesta paimenesta lampaiden keskellä aurinkoisella vuoristolaitumella",
+  "01 / CODZIENNOŚĆ NA HALI": "01 / ARKI VUORISTOLAITUMELLA",
+  "TWÓJ NOWY RYTM": "UUSI RYTMISI",
+  "Życie, które czuć wszystkimi zmysłami.": "Elämää kaikille aisteille.",
+  "Świeże powietrze o świcie, dźwięk dzwonków, smak tradycji. Każdy dzień stawia nowe wyzwania i daje coś, czego nie znajdziesz za biurkiem.": "Raikas aamuilma, kellojen kilinä ja perinteiden maku. Jokainen päivä tuo uusia haasteita ja kokemuksia, joita et löydä työpöydän äärestä.",
+  "Praca na świeżym powietrzu": "Työtä ulkoilmassa",
+  "Bliskość gór i przyrody": "Lähellä vuoria ja luontoa",
+  "Rzemiosło z pokolenia na pokolenie": "Taitoja sukupolvelta toiselle",
+  "Tu rytm dnia": "Täällä päivän",
+  "wyznacza ": "rytmin määrää ",
+  "stado.": "lauma.",
+  "WYPAS. OPIEKA. CODZIENNA OBECNOŚĆ.": "LAIDUNNUSTA. HUOLENPITOA. LÄSNÄOLOA JOKA PÄIVÄ.",
+  "OD CIEKAWOŚCI DO PIERWSZEJ HALI": "UTELIAISUUDESTA ENSIMMÄISELLE VUORISTOLAITUMELLE",
+  "Każda przygoda ma swój początek.": "Jokainen seikkailu alkaa jostakin.",
+  "Nie musisz znać wszystkich tajników wypasu. Najważniejsze są ciekawość, szacunek do zwierząt i gotowość do nauki.": "Alussa sinun ei tarvitse tietää kaikkea laidunnuksesta. Tärkeintä on uteliaisuus, kunnioitus eläimiä kohtaan ja halu oppia.",
+  "Odkryj pasterstwo": "Tutustu paimenen työhön",
+  "Poznaj rytm sezonu, górskie zwyczaje i realia codziennej pracy.": "Tutustu laidunkauden rytmiin, vuoriston tapoihin ja työn arkeen.",
+  "Porozmawiaj z praktykami": "Juttele kokeneiden paimenten kanssa",
+  "Zapytaj o wymagania, doświadczenie i możliwości przyuczenia.": "Kysy, mitä työ vaatii, millaista kokemusta tarvitset ja miten voit oppia ammatin.",
+  "Postaw pierwszy krok": "Ota ensimmäinen askel",
+  "Poszukaj sezonowej okazji do nauki u doświadczonego bacy.": "Etsi tilaisuus oppia kokeneelta paimenelta laidunkauden aikana.",
+  "Ilustracyjny widok słonecznej letniej hali ze ścieżką, owcami i drewnianą bacówką": "Kuvituskuva aurinkoisesta vuoristolaitumesta, jolla näkyy polku, lampaita ja puinen paimenmaja",
+  "Lato na Podhalu / wizualizacja": "Kesä Podhalessa / kuvitus",
+  "HALA. / BLISKO TEGO, CO WAŻNE": "HALA. / LÄHELLÄ SITÄ, MIKÄ ON TÄRKEÄÄ",
+  "MOŻE TO TWOJA DROGA?": "VOISIKO TÄMÄ OLLA SINUN POLKUSI?",
+  "Góry czekają.": "Vuoret odottavat.",
+  "A Ty?": "Entä sinä?",
+  "Przygotuj wiadomość wyrażającą zainteresowanie pasterstwem. Otworzymy ją w Twoim programie pocztowym.": "Kirjoita viesti siitä, miksi paimenen työ kiinnostaa sinua. Luonnos avautuu sähköpostiohjelmassasi.",
+  "Twoje imię": "Etunimesi",
+  "Jak masz na imię?": "Mikä on etunimesi?",
+  "Adres e-mail": "Sähköpostiosoite",
+  "twoj@email.pl": "nimi@esimerkki.fi",
+  "Kilka słów o sobie": "Muutama sana itsestäsi",
+  "(opcjonalnie)": "(valinnainen)",
+  "Co przyciąga Cię do życia w górach?": "Mikä sinua kiehtoo elämässä vuorilla?",
+  "Otwórz ponownie e-mail": "Avaa sähköpostiluonnos uudelleen",
+  "Przygotuj wiadomość": "Luo viestiluonnos",
+  "Wiadomość została przygotowana w programie pocztowym. Wybierz odbiorcę i wyślij ją samodzielnie.": "Luonnos on valmis sähköpostiohjelmassasi. Valitse vastaanottaja ja lähetä viesti itse.",
+  "To demonstracyjna strona informacyjna, nie oficjalna rekrutacja. Nie zapisujemy Twoich danych.": "Tämä on konseptia esittelevä sivusto. Kyse ei ole virallisesta rekrytoinnista. Emme tallenna tietojasi.",
+  "Góry. Owce. Tradycja.": "Vuoria. Lampaita. Perinteitä.",
+  "Projekt koncepcyjny. Wizualizacje i filmy AI. © ": "Konseptiprojekti. Kuvat ja videot on luotu tekoälyllä. © ",
+  "Powrót na górę": "Takaisin ylös",
+  "Poznaj Tatry": "Tutustu Tatravuoriin",
+  "ZAWÓD, KTÓRY MA KORZENIE": "AMMATTI, JOLLA ON PITKÄT PERINTEET",
+  "Twoje miejsce jest tutaj.": "Paikkasi on täällä.",
+  "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "Vaihda arjen kiire vuorten rytmiin. Tutustu paimenen elämään Tatran vuoristolaitumilla.",
+  "Wybierz język": "Valitse kieli"
+};
+export const t = (polish: string): string => language === "pl" ? polish : (language === "fi" ? finnish : language === "sv" ? swedish : language === "da" ? danish : language === "de" ? german : language === "ru" ? russian : language === "pt" ? portuguese : language === "es" ? spanish : language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
 
 export function composeBody(name: string, email: string, message: string): string {
+  if (language === "fi") return `Hei!\n\nNimeni on ${name.trim()}, ja olen kiinnostunut paimenen työstä Tatravuorilla.\nSähköpostiosoitteeni: ${email.trim()}\n\n${message.trim()}\n\nHaluaisin tietää, miten voisin tutustua paimenen työhön.`;
   if (language === "sv") return `Hej!\n\nJag heter ${name.trim()} och är intresserad av herdeyrket i Tatrabergen.\nMin e-postadress: ${email.trim()}\n\n${message.trim()}\n\nJag skulle gärna vilja veta hur jag kan lära mig mer om arbetet som herde.`;
   if (language === "da") return `Hej,\n\njeg hedder ${name.trim()}, og jeg er interesseret i hyrdelivet i Tatrabjergene.\nMin e-mailadresse: ${email.trim()}\n\n${message.trim()}\n\nJeg vil gerne vide, hvordan jeg kan lære mere om arbejdet som hyrde.`;
   if (language === "de") return `Guten Tag,\n\nich heiße ${name.trim()} und interessiere mich für die Schafhaltung in der Tatra.\nMeine E-Mail-Adresse: ${email.trim()}\n\n${message.trim()}\n\nIch würde gerne erfahren, wie ich den Beruf des Schäfers kennenlernen kann.`;
@@ -680,6 +754,7 @@ export function composeBody(name: string, email: string, message: string): strin
 
 document.documentElement.lang = language === "zh" ? "zh-Hans" : language === "pt" ? "pt-PT" : language;
 const metadata = {
+ fi: {"title":"HALA. Ryhdy paimeneksi Tatravuorilla","description":"Vaihda arjen kiire vuorten rytmiin. Tutustu paimenen työhön, perinteisiin ja elämään Tatran vuoristolaitumilla.","locale":"fi_FI"},
  sv: {"title":"HALA. Bli herde i Tatrabergen","description":"Byt vardagens stress mot bergens rytm. Upptäck herdelivet, traditionerna och vardagen på Tatrabergens betesmarker.","locale":"sv_SE"},
  da: {"title":"HALA. Bliv hyrde i Tatrabjergene","description":"Byt hverdagens hastværk ud med bjergenes rytme. Oplev hyrdelivet, traditionerne og hverdagen på Tatrabjergenes græsgange.","locale":"da_DK"},
  de: {"title":"HALA. Werde Schäfer in der Tatra","description":"Tausch die Hektik gegen den Rhythmus der Berge. Entdecke die Schäferei, ihre Traditionen und das Leben auf den Bergweiden der Tatra.","locale":"de_DE"},
