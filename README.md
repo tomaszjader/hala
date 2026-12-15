@@ -83,3 +83,7 @@ Szwedzki (`sv`) jest dostępny pod `/sv/` oraz przez `?lang=sv`. Budowanie tworz
 ## Wersja fińska
 
 Fiński (`fi`) jest dostępny pod `/fi/` oraz przez `?lang=fi`. Budowanie tworzy `fi/index.html` z fińskimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila.
+
+## Wersja litewska
+
+Litewski (`lt`) jest dostępny pod `/lt/` oraz przez `?lang=lt`. Budowanie tworzy `lt/index.html` z litewskimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila.

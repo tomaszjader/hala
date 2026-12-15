@@ -116,3 +116,14 @@
   from = "/fi/"
   to = "/fi/index.html"
   status = 200
+
+# Lithuanian direct entries and refreshes.
+[[redirects]]
+  from = "/lt"
+  to = "/lt/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/lt/"
+  to = "/lt/index.html"
+  status = 200

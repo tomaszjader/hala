@@ -1,9 +1,9 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const path = window.location.pathname.replace(/\/$/, "");
 const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-export type Language = "pl" | "en" | "fr" | "zh" | "es" | "pt" | "ru" | "de" | "da" | "sv" | "fi";
-export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh" || requestedLanguage === "es" || requestedLanguage === "pt" || requestedLanguage === "ru" || requestedLanguage === "de" || requestedLanguage === "da" || requestedLanguage === "sv" || requestedLanguage === "fi"
-  ? requestedLanguage : path === `${base}/fi` ? "fi" : path === `${base}/sv` ? "sv" : path === `${base}/da` ? "da" : path === `${base}/de` ? "de" : path === `${base}/ru` ? "ru" : path === `${base}/pt` ? "pt" : path === `${base}/es` ? "es" : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
+export type Language = "pl" | "en" | "fr" | "zh" | "es" | "pt" | "ru" | "de" | "da" | "sv" | "fi" | "lt";
+export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh" || requestedLanguage === "es" || requestedLanguage === "pt" || requestedLanguage === "ru" || requestedLanguage === "de" || requestedLanguage === "da" || requestedLanguage === "sv" || requestedLanguage === "fi" || requestedLanguage === "lt"
+  ? requestedLanguage : path === `${base}/lt` ? "lt" : path === `${base}/fi` ? "fi" : path === `${base}/sv` ? "sv" : path === `${base}/da` ? "da" : path === `${base}/de` ? "de" : path === `${base}/ru` ? "ru" : path === `${base}/pt` ? "pt" : path === `${base}/es` ? "es" : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
 export const isEnglish = language === "en";
 export const languageUrl = (locale: Language) => `${base}/${locale === "pl" ? "" : locale + "/"}`;
 const english: Record<string, string> = {
@@ -736,9 +736,83 @@ const finnish: Record<string, string> = {
   "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "Vaihda arjen kiire vuorten rytmiin. Tutustu paimenen elämään Tatran vuoristolaitumilla.",
   "Wybierz język": "Valitse kieli"
 };
-export const t = (polish: string): string => language === "pl" ? polish : (language === "fi" ? finnish : language === "sv" ? swedish : language === "da" ? danish : language === "de" ? german : language === "ru" ? russian : language === "pt" ? portuguese : language === "es" ? spanish : language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
+const lithuanian: Record<string, string> = {
+  "Odkryj tę drogę": "Atrask šį kelią",
+  "Hala. Strona główna": "HALA. Pradžia",
+  "Film o życiu na tatrzańskiej hali": "Filmas apie gyvenimą Tatrų kalnų ganykloje",
+  "POCZUJ TĘ PRZESTRZEŃ": "PAJUSK ŠIĄ ERDVĘ",
+  "Każdy krok": "Su kiekvienu žingsniu",
+  "bliżej ": "vis arčiau ",
+  "natury.": "gamtos.",
+  "Lato na hali. W rytmie stada.": "Vasara kalnų ganykloje. Bandos ritmu.",
+  "Podaj imię, aby przygotować wiadomość.": "Įrašyk savo vardą, kad galėtum parengti laiško juodraštį.",
+  "Podaj poprawny adres e-mail.": "Įvesk galiojantį el. pašto adresą.",
+  "Zainteresowanie pasterstwem w Tatrach": "Domiuosi piemenavimu Tatruose",
+  "Nawigacja główna": "Pagrindinė navigacija",
+  "O zawodzie": "Apie amatą",
+  "Codzienność": "Kasdienybė",
+  "Jak zacząć": "Nuo ko pradėti",
+  "Dołącz do nas": "Prisijunk",
+  "Zamknij menu": "Uždaryti meniu",
+  "Otwórz menu": "Atidaryti meniu",
+  "TATRY / PODHALE / TRADYCJA": "TATRAI / PODHALĖ / TRADICIJA",
+  "Więcej niż praca": "Daugiau nei darbas",
+  "Nie każdy dzień musi wyglądać ": "Kiekviena diena gali būti ",
+  "tak samo.": "kitokia.",
+  "Poranki z widokiem na szczyty. Stado, które znasz po głosie. Wiedza przekazywana przez pokolenia. Pasterstwo to życie bliżej tego, co naprawdę ważne.": "Rytai su vaizdu į viršukalnes. Avių banda, kurioje kiekvieną avį atpažįsti iš balso. Žinios, perduodamos iš kartos į kartą. Ganydamas avis gyveni arčiau to, kas iš tiesų svarbu.",
+  "Zobacz, jak wygląda dzień": "Pamatyk, kaip prabėga diena",
+  "Ilustracyjny kadr pasterza w stroju podhalańskim przy owcach na słonecznej letniej hali": "Iliustracija: tradiciniais Podhalės drabužiais vilkintis piemuo tarp avių saulėtoje vasaros ganykloje",
+  "01 / CODZIENNOŚĆ NA HALI": "01 / KASDIENYBĖ KALNŲ GANYKLOJE",
+  "TWÓJ NOWY RYTM": "TAVO NAUJAS RITMAS",
+  "Życie, które czuć wszystkimi zmysłami.": "Gyvenimas, kurį jauti visais pojūčiais.",
+  "Świeże powietrze o świcie, dźwięk dzwonków, smak tradycji. Każdy dzień stawia nowe wyzwania i daje coś, czego nie znajdziesz za biurkiem.": "Gaivus oras auštant, varpelių skambesys ir tradicijų skonis. Kiekviena diena atneša naujų iššūkių ir potyrių, kurių nerasi prie darbo stalo.",
+  "Praca na świeżym powietrzu": "Darbas gryname ore",
+  "Bliskość gór i przyrody": "Arti kalnų ir gamtos",
+  "Rzemiosło z pokolenia na pokolenie": "Iš kartos į kartą perduodamas amatas",
+  "Tu rytm dnia": "Čia dienos",
+  "wyznacza ": "ritmą diktuoja ",
+  "stado.": "banda.",
+  "WYPAS. OPIEKA. CODZIENNA OBECNOŚĆ.": "GANYMAS. RŪPESTIS. KASDIEN ŠALIA.",
+  "OD CIEKAWOŚCI DO PIERWSZEJ HALI": "NUO SMALSUMO IKI PIRMOSIOS KALNŲ GANYKLOS",
+  "Każda przygoda ma swój początek.": "Kiekvienas nuotykis turi pradžią.",
+  "Nie musisz znać wszystkich tajników wypasu. Najważniejsze są ciekawość, szacunek do zwierząt i gotowość do nauki.": "Iš pradžių nebūtina išmanyti visų ganymo subtilybių. Svarbiausia smalsumas, pagarba gyvūnams ir noras mokytis.",
+  "Odkryj pasterstwo": "Atrask piemenavimo amatą",
+  "Poznaj rytm sezonu, górskie zwyczaje i realia codziennej pracy.": "Susipažink su ganymo sezono ritmu, kalnų krašto papročiais ir kasdieniu darbu.",
+  "Porozmawiaj z praktykami": "Pasikalbėk su patyrusiais piemenimis",
+  "Zapytaj o wymagania, doświadczenie i możliwości przyuczenia.": "Pasiteirauk, ko reikia šiam darbui, kokia patirtis praverstų ir kur galima išmokti amato.",
+  "Postaw pierwszy krok": "Ženk pirmą žingsnį",
+  "Poszukaj sezonowej okazji do nauki u doświadczonego bacy.": "Paieškok progos ganymo sezono metu pasimokyti iš patyrusio piemens.",
+  "Ilustracyjny widok słonecznej letniej hali ze ścieżką, owcami i drewnianą bacówką": "Iliustracija: saulėta vasaros ganykla su taku, avimis ir medine piemens trobele",
+  "Lato na Podhalu / wizualizacja": "Vasara Podhalėje / iliustracija",
+  "HALA. / BLISKO TEGO, CO WAŻNE": "HALA. / ARČIAU TO, KAS SVARBU",
+  "MOŻE TO TWOJA DROGA?": "GAL TAI TAVO KELIAS?",
+  "Góry czekają.": "Kalnai laukia.",
+  "A Ty?": "O tu?",
+  "Przygotuj wiadomość wyrażającą zainteresowanie pasterstwem. Otworzymy ją w Twoim programie pocztowym.": "Parašyk, kodėl tave domina piemenavimas. Laiško juodraštis atsidarys tavo el. pašto programoje.",
+  "Twoje imię": "Tavo vardas",
+  "Jak masz na imię?": "Kuo tu vardu?",
+  "Adres e-mail": "El. pašto adresas",
+  "twoj@email.pl": "vardas@pavyzdys.lt",
+  "Kilka słów o sobie": "Keli žodžiai apie save",
+  "(opcjonalnie)": "(neprivaloma)",
+  "Co przyciąga Cię do życia w górach?": "Kuo tave traukia gyvenimas kalnuose?",
+  "Otwórz ponownie e-mail": "Atidaryti juodraštį dar kartą",
+  "Przygotuj wiadomość": "Parengti laiško juodraštį",
+  "Wiadomość została przygotowana w programie pocztowym. Wybierz odbiorcę i wyślij ją samodzielnie.": "Juodraštis parengtas tavo el. pašto programoje. Pasirink gavėją ir išsiųsk laišką pats.",
+  "To demonstracyjna strona informacyjna, nie oficjalna rekrutacja. Nie zapisujemy Twoich danych.": "Ši svetainė pristato projekto idėją. Oficiali darbuotojų atranka nevyksta. Tavo duomenų nesaugome.",
+  "Góry. Owce. Tradycja.": "Kalnai. Avys. Tradicijos.",
+  "Projekt koncepcyjny. Wizualizacje i filmy AI. © ": "Koncepcinis projektas. Vaizdai ir filmai sukurti pasitelkus dirbtinį intelektą. © ",
+  "Powrót na górę": "Grįžti į viršų",
+  "Poznaj Tatry": "Atrask Tatrus",
+  "ZAWÓD, KTÓRY MA KORZENIE": "AMATAS SU GILIOMIS ŠAKNIMIS",
+  "Twoje miejsce jest tutaj.": "Tavo vieta čia.",
+  "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "Iškeisk kasdienį skubėjimą į kalnų ritmą. Susipažink su piemens gyvenimu Tatrų kalnų ganyklose.",
+  "Wybierz język": "Pasirinkti kalbą"
+};
+export const t = (polish: string): string => language === "pl" ? polish : (language === "lt" ? lithuanian : language === "fi" ? finnish : language === "sv" ? swedish : language === "da" ? danish : language === "de" ? german : language === "ru" ? russian : language === "pt" ? portuguese : language === "es" ? spanish : language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
 
 export function composeBody(name: string, email: string, message: string): string {
+  if (language === "lt") return `Laba diena!\n\nMano vardas ${name.trim()}. Domiuosi piemenavimu Tatruose.\nMano el. pašto adresas: ${email.trim()}\n\n${message.trim()}\n\nNorėčiau sužinoti, kaip galėčiau susipažinti su piemens darbu.`;
   if (language === "fi") return `Hei!\n\nNimeni on ${name.trim()}, ja olen kiinnostunut paimenen työstä Tatravuorilla.\nSähköpostiosoitteeni: ${email.trim()}\n\n${message.trim()}\n\nHaluaisin tietää, miten voisin tutustua paimenen työhön.`;
   if (language === "sv") return `Hej!\n\nJag heter ${name.trim()} och är intresserad av herdeyrket i Tatrabergen.\nMin e-postadress: ${email.trim()}\n\n${message.trim()}\n\nJag skulle gärna vilja veta hur jag kan lära mig mer om arbetet som herde.`;
   if (language === "da") return `Hej,\n\njeg hedder ${name.trim()}, og jeg er interesseret i hyrdelivet i Tatrabjergene.\nMin e-mailadresse: ${email.trim()}\n\n${message.trim()}\n\nJeg vil gerne vide, hvordan jeg kan lære mere om arbejdet som hyrde.`;
@@ -754,6 +828,7 @@ export function composeBody(name: string, email: string, message: string): strin
 
 document.documentElement.lang = language === "zh" ? "zh-Hans" : language === "pt" ? "pt-PT" : language;
 const metadata = {
+ lt: {"title":"HALA. Tapk piemeniu Tatruose","description":"Iškeisk kasdienį skubėjimą į kalnų ritmą. Atrask piemenavimo amatą, tradicijas ir gyvenimą Tatrų kalnų ganyklose.","locale":"lt_LT"},
  fi: {"title":"HALA. Ryhdy paimeneksi Tatravuorilla","description":"Vaihda arjen kiire vuorten rytmiin. Tutustu paimenen työhön, perinteisiin ja elämään Tatran vuoristolaitumilla.","locale":"fi_FI"},
  sv: {"title":"HALA. Bli herde i Tatrabergen","description":"Byt vardagens stress mot bergens rytm. Upptäck herdelivet, traditionerna och vardagen på Tatrabergens betesmarker.","locale":"sv_SE"},
  da: {"title":"HALA. Bliv hyrde i Tatrabjergene","description":"Byt hverdagens hastværk ud med bjergenes rytme. Oplev hyrdelivet, traditionerne og hverdagen på Tatrabjergenes græsgange.","locale":"da_DK"},
