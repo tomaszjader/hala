@@ -127,3 +127,14 @@
   from = "/lt/"
   to = "/lt/index.html"
   status = 200
+
+# Hungarian direct entries and refreshes.
+[[redirects]]
+  from = "/hu"
+  to = "/hu/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/hu/"
+  to = "/hu/index.html"
+  status = 200

@@ -87,3 +87,7 @@ Fiński (`fi`) jest dostępny pod `/fi/` oraz przez `?lang=fi`. Budowanie tworzy
 ## Wersja litewska
 
 Litewski (`lt`) jest dostępny pod `/lt/` oraz przez `?lang=lt`. Budowanie tworzy `lt/index.html` z litewskimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila.
+
+## Wersja węgierska
+
+Węgierski (`hu`) jest dostępny pod `/hu/` oraz przez `?lang=hu`. Budowanie tworzy `hu/index.html` z węgierskimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila.
