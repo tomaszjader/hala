@@ -1,9 +1,9 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const path = window.location.pathname.replace(/\/$/, "");
 const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-export type Language = "pl" | "en" | "fr" | "zh" | "es" | "pt" | "ru" | "de" | "da" | "sv" | "fi" | "lt" | "hu";
-export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh" || requestedLanguage === "es" || requestedLanguage === "pt" || requestedLanguage === "ru" || requestedLanguage === "de" || requestedLanguage === "da" || requestedLanguage === "sv" || requestedLanguage === "fi" || requestedLanguage === "lt" || requestedLanguage === "hu"
-  ? requestedLanguage : path === `${base}/hu` ? "hu" : path === `${base}/lt` ? "lt" : path === `${base}/fi` ? "fi" : path === `${base}/sv` ? "sv" : path === `${base}/da` ? "da" : path === `${base}/de` ? "de" : path === `${base}/ru` ? "ru" : path === `${base}/pt` ? "pt" : path === `${base}/es` ? "es" : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
+export type Language = "pl" | "en" | "fr" | "zh" | "es" | "pt" | "ru" | "de" | "da" | "sv" | "fi" | "lt" | "hu" | "cs";
+export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh" || requestedLanguage === "es" || requestedLanguage === "pt" || requestedLanguage === "ru" || requestedLanguage === "de" || requestedLanguage === "da" || requestedLanguage === "sv" || requestedLanguage === "fi" || requestedLanguage === "lt" || requestedLanguage === "hu" || requestedLanguage === "cs"
+  ? requestedLanguage : path === `${base}/cs` ? "cs" : path === `${base}/hu` ? "hu" : path === `${base}/lt` ? "lt" : path === `${base}/fi` ? "fi" : path === `${base}/sv` ? "sv" : path === `${base}/da` ? "da" : path === `${base}/de` ? "de" : path === `${base}/ru` ? "ru" : path === `${base}/pt` ? "pt" : path === `${base}/es` ? "es" : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
 export const isEnglish = language === "en";
 export const languageUrl = (locale: Language) => `${base}/${locale === "pl" ? "" : locale + "/"}`;
 const english: Record<string, string> = {
@@ -882,9 +882,83 @@ const hungarian: Record<string, string> = {
   "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "Cseréld a hétköznapok rohanását a hegyek ritmusára. Ismerd meg a pásztorok életét a Tátra hegyi legelőin.",
   "Wybierz język": "Nyelv választása"
 };
-export const t = (polish: string): string => language === "pl" ? polish : (language === "hu" ? hungarian : language === "lt" ? lithuanian : language === "fi" ? finnish : language === "sv" ? swedish : language === "da" ? danish : language === "de" ? german : language === "ru" ? russian : language === "pt" ? portuguese : language === "es" ? spanish : language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
+const czech: Record<string, string> = {
+  "Odkryj tę drogę": "Objev tuhle cestu",
+  "Hala. Strona główna": "HALA. Úvodní stránka",
+  "Film o życiu na tatrzańskiej hali": "Film o životě na horské pastvině v Tatrách",
+  "POCZUJ TĘ PRZESTRZEŃ": "ZAŽIJ TEN PROSTOR",
+  "Każdy krok": "S každým krokem",
+  "bliżej ": "blíž k ",
+  "natury.": "přírodě.",
+  "Lato na hali. W rytmie stada.": "Léto na horské pastvině. V rytmu stáda.",
+  "Podaj imię, aby przygotować wiadomość.": "Zadej své jméno, abychom mohli připravit koncept e-mailu.",
+  "Podaj poprawny adres e-mail.": "Zadej platnou e-mailovou adresu.",
+  "Zainteresowanie pasterstwem w Tatrach": "Zájem o pastevectví v Tatrách",
+  "Nawigacja główna": "Hlavní navigace",
+  "O zawodzie": "O řemesle",
+  "Codzienność": "Každodenní život",
+  "Jak zacząć": "Jak začít",
+  "Dołącz do nas": "Přidej se k nám",
+  "Zamknij menu": "Zavřít nabídku",
+  "Otwórz menu": "Otevřít nabídku",
+  "TATRY / PODHALE / TRADYCJA": "TATRY / PODHALÍ / TRADICE",
+  "Więcej niż praca": "Víc než práce",
+  "Nie każdy dzień musi wyglądać ": "Každý den může být ",
+  "tak samo.": "jiný.",
+  "Poranki z widokiem na szczyty. Stado, które znasz po głosie. Wiedza przekazywana przez pokolenia. Pasterstwo to życie bliżej tego, co naprawdę ważne.": "Rána s výhledem na vrcholky hor. Stádo, ve kterém poznáš každou ovci po hlase. Zkušenosti, které se předávají z generace na generaci. Díky pastevectví máš blíž k tomu, na čem opravdu záleží.",
+  "Zobacz, jak wygląda dzień": "Podívej se, jak vypadá den",
+  "Ilustracyjny kadr pasterza w stroju podhalańskim przy owcach na słonecznej letniej hali": "Ilustrace pastýře v tradičním podhalském kroji mezi ovcemi na prosluněné letní pastvině",
+  "01 / CODZIENNOŚĆ NA HALI": "01 / KAŽDODENNÍ ŽIVOT NA PASTVINĚ",
+  "TWÓJ NOWY RYTM": "TVŮJ NOVÝ RYTMUS",
+  "Życie, które czuć wszystkimi zmysłami.": "Život, který vnímáš všemi smysly.",
+  "Świeże powietrze o świcie, dźwięk dzwonków, smak tradycji. Każdy dzień stawia nowe wyzwania i daje coś, czego nie znajdziesz za biurkiem.": "Čerstvý vzduch za svítání, cinkání zvonců a chuť tradice. Každý den přináší nové výzvy a zážitky, které u pracovního stolu nenajdeš.",
+  "Praca na świeżym powietrzu": "Práce na čerstvém vzduchu",
+  "Bliskość gór i przyrody": "Blízko horám a přírodě",
+  "Rzemiosło z pokolenia na pokolenie": "Řemeslo předávané z generace na generaci",
+  "Tu rytm dnia": "Tady rytmus dne",
+  "wyznacza ": "určuje ",
+  "stado.": "stádo.",
+  "WYPAS. OPIEKA. CODZIENNA OBECNOŚĆ.": "PASTVA. PÉČE. KAŽDÝ DEN SE STÁDEM.",
+  "OD CIEKAWOŚCI DO PIERWSZEJ HALI": "OD ZVĚDAVOSTI K PRVNÍ HORSKÉ PASTVINĚ",
+  "Każda przygoda ma swój początek.": "Každé dobrodružství někde začíná.",
+  "Nie musisz znać wszystkich tajników wypasu. Najważniejsze są ciekawość, szacunek do zwierząt i gotowość do nauki.": "Nemusíš hned znát všechny taje pastvy. Nejdůležitější je zvědavost, respekt ke zvířatům a chuť učit se.",
+  "Odkryj pasterstwo": "Poznej pastevectví",
+  "Poznaj rytm sezonu, górskie zwyczaje i realia codziennej pracy.": "Poznej rytmus pastevecké sezóny, horské zvyky a každodenní práci.",
+  "Porozmawiaj z praktykami": "Promluv si se zkušenými pastýři",
+  "Zapytaj o wymagania, doświadczenie i możliwości przyuczenia.": "Zeptej se, co práce obnáší, jaké zkušenosti se hodí a kde se můžeš řemeslo naučit.",
+  "Postaw pierwszy krok": "Udělej první krok",
+  "Poszukaj sezonowej okazji do nauki u doświadczonego bacy.": "Najdi příležitost učit se během pastevecké sezóny od zkušeného pastýře.",
+  "Ilustracyjny widok słonecznej letniej hali ze ścieżką, owcami i drewnianą bacówką": "Ilustrace prosluněné letní pastviny se stezkou, ovcemi a dřevěnou salaší",
+  "Lato na Podhalu / wizualizacja": "Léto v Podhalí / ilustrace",
+  "HALA. / BLISKO TEGO, CO WAŻNE": "HALA. / BLÍŽ K TOMU, NA ČEM ZÁLEŽÍ",
+  "MOŻE TO TWOJA DROGA?": "JE TOHLE TVOJE CESTA?",
+  "Góry czekają.": "Hory čekají.",
+  "A Ty?": "A co ty?",
+  "Przygotuj wiadomość wyrażającą zainteresowanie pasterstwem. Otworzymy ją w Twoim programie pocztowym.": "Napiš, proč tě pastevectví zajímá. Koncept zprávy se otevře v tvé e-mailové aplikaci.",
+  "Twoje imię": "Tvé jméno",
+  "Jak masz na imię?": "Jak se jmenuješ?",
+  "Adres e-mail": "E-mailová adresa",
+  "twoj@email.pl": "jmeno@priklad.cz",
+  "Kilka słów o sobie": "Pár slov o sobě",
+  "(opcjonalnie)": "(nepovinné)",
+  "Co przyciąga Cię do życia w górach?": "Co tě láká na životě v horách?",
+  "Otwórz ponownie e-mail": "Znovu otevřít koncept",
+  "Przygotuj wiadomość": "Připravit koncept e-mailu",
+  "Wiadomość została przygotowana w programie pocztowym. Wybierz odbiorcę i wyślij ją samodzielnie.": "Koncept je připravený v tvé e-mailové aplikaci. Vyber příjemce a zprávu odešli.",
+  "To demonstracyjna strona informacyjna, nie oficjalna rekrutacja. Nie zapisujemy Twoich danych.": "Tato stránka představuje koncept projektu a neslouží k oficiálnímu náboru. Tvé údaje neukládáme.",
+  "Góry. Owce. Tradycja.": "Hory. Ovce. Tradice.",
+  "Projekt koncepcyjny. Wizualizacje i filmy AI. © ": "Koncepční projekt. Obrázky a videa vytvořila umělá inteligence. © ",
+  "Powrót na górę": "Zpět nahoru",
+  "Poznaj Tatry": "Poznej Tatry",
+  "ZAWÓD, KTÓRY MA KORZENIE": "ŘEMESLO S HLUBOKÝMI KOŘENY",
+  "Twoje miejsce jest tutaj.": "Tady je tvé místo.",
+  "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "Vyměň každodenní spěch za rytmus hor. Poznej život pastýře na tatranských horských pastvinách.",
+  "Wybierz język": "Vybrat jazyk"
+};
+export const t = (polish: string): string => language === "pl" ? polish : (language === "cs" ? czech : language === "hu" ? hungarian : language === "lt" ? lithuanian : language === "fi" ? finnish : language === "sv" ? swedish : language === "da" ? danish : language === "de" ? german : language === "ru" ? russian : language === "pt" ? portuguese : language === "es" ? spanish : language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
 
 export function composeBody(name: string, email: string, message: string): string {
+  if (language === "cs") return `Dobrý den,\n\njmenuji se ${name.trim()} a zajímám se o pastevectví v Tatrách.\nMůj e-mail: ${email.trim()}\n\n${message.trim()}\n\nProsím o informace, jak se dá blíže seznámit s prací pastýře.`;
   if (language === "hu") return `Jó napot kívánok!\n\nA nevem ${name.trim()}, és érdekel a tátrai pásztorélet.\nAz e-mail-címem: ${email.trim()}\n\n${message.trim()}\n\nSzeretném megtudni, hogyan ismerhetném meg közelebbről a pásztorok munkáját.`;
   if (language === "lt") return `Laba diena!\n\nMano vardas ${name.trim()}. Domiuosi piemenavimu Tatruose.\nMano el. pašto adresas: ${email.trim()}\n\n${message.trim()}\n\nNorėčiau sužinoti, kaip galėčiau susipažinti su piemens darbu.`;
   if (language === "fi") return `Hei!\n\nNimeni on ${name.trim()}, ja olen kiinnostunut paimenen työstä Tatravuorilla.\nSähköpostiosoitteeni: ${email.trim()}\n\n${message.trim()}\n\nHaluaisin tietää, miten voisin tutustua paimenen työhön.`;
@@ -902,6 +976,7 @@ export function composeBody(name: string, email: string, message: string): strin
 
 document.documentElement.lang = language === "zh" ? "zh-Hans" : language === "pt" ? "pt-PT" : language;
 const metadata = {
+ cs: {"title":"HALA. Staň se pastýřem v Tatrách","description":"Vyměň každodenní spěch za rytmus hor. Objev pastevectví, tradice a život na tatranských horských pastvinách.","locale":"cs_CZ"},
  hu: {"title":"HALA. Legyél pásztor a Tátrában","description":"Cseréld a hétköznapok rohanását a hegyek ritmusára. Fedezd fel a pásztoréletet, a hagyományokat és a tátrai hegyi legelők mindennapjait.","locale":"hu_HU"},
  lt: {"title":"HALA. Tapk piemeniu Tatruose","description":"Iškeisk kasdienį skubėjimą į kalnų ritmą. Atrask piemenavimo amatą, tradicijas ir gyvenimą Tatrų kalnų ganyklose.","locale":"lt_LT"},
  fi: {"title":"HALA. Ryhdy paimeneksi Tatravuorilla","description":"Vaihda arjen kiire vuorten rytmiin. Tutustu paimenen työhön, perinteisiin ja elämään Tatran vuoristolaitumilla.","locale":"fi_FI"},

@@ -138,3 +138,14 @@
   from = "/hu/"
   to = "/hu/index.html"
   status = 200
+
+# Czech direct entries and refreshes.
+[[redirects]]
+  from = "/cs"
+  to = "/cs/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/cs/"
+  to = "/cs/index.html"
+  status = 200
