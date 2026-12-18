@@ -1,9 +1,9 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const path = window.location.pathname.replace(/\/$/, "");
 const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-export type Language = "pl" | "en" | "fr" | "zh" | "es" | "pt" | "ru" | "de" | "da" | "sv" | "fi" | "lt" | "hu" | "cs";
-export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh" || requestedLanguage === "es" || requestedLanguage === "pt" || requestedLanguage === "ru" || requestedLanguage === "de" || requestedLanguage === "da" || requestedLanguage === "sv" || requestedLanguage === "fi" || requestedLanguage === "lt" || requestedLanguage === "hu" || requestedLanguage === "cs"
-  ? requestedLanguage : path === `${base}/cs` ? "cs" : path === `${base}/hu` ? "hu" : path === `${base}/lt` ? "lt" : path === `${base}/fi` ? "fi" : path === `${base}/sv` ? "sv" : path === `${base}/da` ? "da" : path === `${base}/de` ? "de" : path === `${base}/ru` ? "ru" : path === `${base}/pt` ? "pt" : path === `${base}/es` ? "es" : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
+export type Language = "pl" | "en" | "fr" | "zh" | "es" | "pt" | "ru" | "de" | "da" | "sv" | "fi" | "lt" | "hu" | "cs" | "ro";
+export const language: Language = requestedLanguage === "pl" || requestedLanguage === "en" || requestedLanguage === "fr" || requestedLanguage === "zh" || requestedLanguage === "es" || requestedLanguage === "pt" || requestedLanguage === "ru" || requestedLanguage === "de" || requestedLanguage === "da" || requestedLanguage === "sv" || requestedLanguage === "fi" || requestedLanguage === "lt" || requestedLanguage === "hu" || requestedLanguage === "cs" || requestedLanguage === "ro"
+  ? requestedLanguage : path === `${base}/ro` ? "ro" : path === `${base}/cs` ? "cs" : path === `${base}/hu` ? "hu" : path === `${base}/lt` ? "lt" : path === `${base}/fi` ? "fi" : path === `${base}/sv` ? "sv" : path === `${base}/da` ? "da" : path === `${base}/de` ? "de" : path === `${base}/ru` ? "ru" : path === `${base}/pt` ? "pt" : path === `${base}/es` ? "es" : path === `${base}/zh` ? "zh" : path === `${base}/fr` ? "fr" : path === `${base}/en` ? "en" : "pl";
 export const isEnglish = language === "en";
 export const languageUrl = (locale: Language) => `${base}/${locale === "pl" ? "" : locale + "/"}`;
 const english: Record<string, string> = {
@@ -955,9 +955,83 @@ const czech: Record<string, string> = {
   "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "Vyměň každodenní spěch za rytmus hor. Poznej život pastýře na tatranských horských pastvinách.",
   "Wybierz język": "Vybrat jazyk"
 };
-export const t = (polish: string): string => language === "pl" ? polish : (language === "cs" ? czech : language === "hu" ? hungarian : language === "lt" ? lithuanian : language === "fi" ? finnish : language === "sv" ? swedish : language === "da" ? danish : language === "de" ? german : language === "ru" ? russian : language === "pt" ? portuguese : language === "es" ? spanish : language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
+const romanian: Record<string, string> = {
+  "Odkryj tę drogę": "Descoperă acest drum",
+  "Hala. Strona główna": "HALA. Pagina principală",
+  "Film o życiu na tatrzańskiej hali": "Un film despre viața pe o pășune montană din Munții Tatra",
+  "POCZUJ TĘ PRZESTRZEŃ": "SIMTE LIBERTATEA LOCULUI",
+  "Każdy krok": "Cu fiecare pas",
+  "bliżej ": "mai aproape de ",
+  "natury.": "natură.",
+  "Lato na hali. W rytmie stada.": "Vară pe pășune. În ritmul turmei.",
+  "Podaj imię, aby przygotować wiadomość.": "Introdu prenumele ca să pregătești mesajul.",
+  "Podaj poprawny adres e-mail.": "Introdu o adresă de e-mail validă.",
+  "Zainteresowanie pasterstwem w Tatrach": "Interes pentru păstoritul în Munții Tatra",
+  "Nawigacja główna": "Navigare principală",
+  "O zawodzie": "Despre meserie",
+  "Codzienność": "Viața de zi cu zi",
+  "Jak zacząć": "Cum să începi",
+  "Dołącz do nas": "Alătură-te nouă",
+  "Zamknij menu": "Închide meniul",
+  "Otwórz menu": "Deschide meniul",
+  "TATRY / PODHALE / TRADYCJA": "MUNȚII TATRA / PODHALE / TRADIȚIE",
+  "Więcej niż praca": "Mai mult decât o meserie",
+  "Nie każdy dzień musi wyglądać ": "Fiecare zi poate fi ",
+  "tak samo.": "diferită.",
+  "Poranki z widokiem na szczyty. Stado, które znasz po głosie. Wiedza przekazywana przez pokolenia. Pasterstwo to życie bliżej tego, co naprawdę ważne.": "Dimineți cu vedere spre creste. O turmă în care recunoști fiecare oaie după behăit. Cunoștințe transmise din generație în generație. Păstoritul te aduce mai aproape de ceea ce contează cu adevărat.",
+  "Zobacz, jak wygląda dzień": "Vezi cum arată o zi",
+  "Ilustracyjny kadr pasterza w stroju podhalańskim przy owcach na słonecznej letniej hali": "Ilustrație cu un cioban în port tradițional din Podhale, printre oi, pe o pășune însorită de vară",
+  "01 / CODZIENNOŚĆ NA HALI": "01 / VIAȚA DE ZI CU ZI PE PĂȘUNE",
+  "TWÓJ NOWY RYTM": "NOUL TĂU RITM",
+  "Życie, które czuć wszystkimi zmysłami.": "O viață pe care o simți cu toate simțurile.",
+  "Świeże powietrze o świcie, dźwięk dzwonków, smak tradycji. Każdy dzień stawia nowe wyzwania i daje coś, czego nie znajdziesz za biurkiem.": "Aer proaspăt în zori, clinchetul tălăngilor și gustul tradiției. Fiecare zi aduce provocări și experiențe pe care nu le găsești la birou.",
+  "Praca na świeżym powietrzu": "Muncă în aer liber",
+  "Bliskość gór i przyrody": "Aproape de munți și de natură",
+  "Rzemiosło z pokolenia na pokolenie": "O meserie transmisă din generație în generație",
+  "Tu rytm dnia": "Aici, ritmul zilei",
+  "wyznacza ": "îl dă ",
+  "stado.": "turma.",
+  "WYPAS. OPIEKA. CODZIENNA OBECNOŚĆ.": "PĂȘUNAT. GRIJĂ. ZI DE ZI ALĂTURI DE TURMĂ.",
+  "OD CIEKAWOŚCI DO PIERWSZEJ HALI": "DE LA CURIOZITATE LA PRIMA TA PĂȘUNE DE MUNTE",
+  "Każda przygoda ma swój początek.": "Orice aventură are un început.",
+  "Nie musisz znać wszystkich tajników wypasu. Najważniejsze są ciekawość, szacunek do zwierząt i gotowość do nauki.": "Nu trebuie să cunoști de la început toate tainele păstoritului. Cel mai mult contează curiozitatea, respectul față de animale și dorința de a învăța.",
+  "Odkryj pasterstwo": "Descoperă păstoritul",
+  "Poznaj rytm sezonu, górskie zwyczaje i realia codziennej pracy.": "Cunoaște ritmul sezonului de pășunat, obiceiurile de la munte și realitatea muncii de zi cu zi.",
+  "Porozmawiaj z praktykami": "Vorbește cu ciobani cu experiență",
+  "Zapytaj o wymagania, doświadczenie i możliwości przyuczenia.": "Întreabă ce presupune munca, ce experiență îți este de folos și cum poți învăța meseria.",
+  "Postaw pierwszy krok": "Fă primul pas",
+  "Poszukaj sezonowej okazji do nauki u doświadczonego bacy.": "Caută ocazia de a învăța de la un cioban cu experiență în sezonul de pășunat.",
+  "Ilustracyjny widok słonecznej letniej hali ze ścieżką, owcami i drewnianą bacówką": "Ilustrație cu o pășune însorită de vară, o potecă, oi și o stână din lemn",
+  "Lato na Podhalu / wizualizacja": "Vară în Podhale / ilustrație",
+  "HALA. / BLISKO TEGO, CO WAŻNE": "HALA. / MAI APROAPE DE CE CONTEAZĂ",
+  "MOŻE TO TWOJA DROGA?": "OARE ĂSTA E DRUMUL TĂU?",
+  "Góry czekają.": "Munții te așteaptă.",
+  "A Ty?": "Tu ce zici?",
+  "Przygotuj wiadomość wyrażającą zainteresowanie pasterstwem. Otworzymy ją w Twoim programie pocztowym.": "Scrie un mesaj despre ce te atrage la păstorit. Ciorna se va deschide în aplicația ta de e-mail.",
+  "Twoje imię": "Prenumele tău",
+  "Jak masz na imię?": "Cum te cheamă?",
+  "Adres e-mail": "Adresă de e-mail",
+  "twoj@email.pl": "nume@exemplu.ro",
+  "Kilka słów o sobie": "Câteva cuvinte despre tine",
+  "(opcjonalnie)": "(opțional)",
+  "Co przyciąga Cię do życia w górach?": "Ce te atrage la viața la munte?",
+  "Otwórz ponownie e-mail": "Redeschide ciorna",
+  "Przygotuj wiadomość": "Pregătește mesajul",
+  "Wiadomość została przygotowana w programie pocztowym. Wybierz odbiorcę i wyślij ją samodzielnie.": "Ciorna este gata în aplicația ta de e-mail. Alege destinatarul și trimite mesajul.",
+  "To demonstracyjna strona informacyjna, nie oficjalna rekrutacja. Nie zapisujemy Twoich danych.": "Această pagină prezintă un concept. Nu este o campanie oficială de recrutare. Nu îți stocăm datele.",
+  "Góry. Owce. Tradycja.": "Munți. Oi. Tradiție.",
+  "Projekt koncepcyjny. Wizualizacje i filmy AI. © ": "Proiect de concept. Imagini și filme realizate cu ajutorul IA. © ",
+  "Powrót na górę": "Înapoi sus",
+  "Poznaj Tatry": "Descoperă Munții Tatra",
+  "ZAWÓD, KTÓRY MA KORZENIE": "O MESERIE CU RĂDĂCINI ADÂNCI",
+  "Twoje miejsce jest tutaj.": "Locul tău e aici.",
+  "Zamień codzienny pośpiech na rytm gór. Poznaj życie pasterza pośród tatrzańskich hal.": "Schimbă graba de zi cu zi cu ritmul munților. Descoperă viața de cioban pe pășunile din Munții Tatra.",
+  "Wybierz język": "Alege limba"
+};
+export const t = (polish: string): string => language === "pl" ? polish : (language === "ro" ? romanian : language === "cs" ? czech : language === "hu" ? hungarian : language === "lt" ? lithuanian : language === "fi" ? finnish : language === "sv" ? swedish : language === "da" ? danish : language === "de" ? german : language === "ru" ? russian : language === "pt" ? portuguese : language === "es" ? spanish : language === "zh" ? chinese : language === "fr" ? french : english)[polish] ?? polish;
 
 export function composeBody(name: string, email: string, message: string): string {
+  if (language === "ro") return `Bună ziua!\n\nMă numesc ${name.trim()} și mă interesează păstoritul în Munții Tatra.\nAdresa mea de e-mail: ${email.trim()}\n\n${message.trim()}\n\nAș vrea să aflu cum pot cunoaște mai bine munca unui cioban.`;
   if (language === "cs") return `Dobrý den,\n\njmenuji se ${name.trim()} a zajímám se o pastevectví v Tatrách.\nMůj e-mail: ${email.trim()}\n\n${message.trim()}\n\nProsím o informace, jak se dá blíže seznámit s prací pastýře.`;
   if (language === "hu") return `Jó napot kívánok!\n\nA nevem ${name.trim()}, és érdekel a tátrai pásztorélet.\nAz e-mail-címem: ${email.trim()}\n\n${message.trim()}\n\nSzeretném megtudni, hogyan ismerhetném meg közelebbről a pásztorok munkáját.`;
   if (language === "lt") return `Laba diena!\n\nMano vardas ${name.trim()}. Domiuosi piemenavimu Tatruose.\nMano el. pašto adresas: ${email.trim()}\n\n${message.trim()}\n\nNorėčiau sužinoti, kaip galėčiau susipažinti su piemens darbu.`;
@@ -976,6 +1050,7 @@ export function composeBody(name: string, email: string, message: string): strin
 
 document.documentElement.lang = language === "zh" ? "zh-Hans" : language === "pt" ? "pt-PT" : language;
 const metadata = {
+ ro: {"title":"HALA. Devino cioban în Munții Tatra","description":"Schimbă graba de zi cu zi cu ritmul munților. Descoperă păstoritul, tradițiile și viața pe pășunile din Munții Tatra.","locale":"ro_RO"},
  cs: {"title":"HALA. Staň se pastýřem v Tatrách","description":"Vyměň každodenní spěch za rytmus hor. Objev pastevectví, tradice a život na tatranských horských pastvinách.","locale":"cs_CZ"},
  hu: {"title":"HALA. Legyél pásztor a Tátrában","description":"Cseréld a hétköznapok rohanását a hegyek ritmusára. Fedezd fel a pásztoréletet, a hagyományokat és a tátrai hegyi legelők mindennapjait.","locale":"hu_HU"},
  lt: {"title":"HALA. Tapk piemeniu Tatruose","description":"Iškeisk kasdienį skubėjimą į kalnų ritmą. Atrask piemenavimo amatą, tradicijas ir gyvenimą Tatrų kalnų ganyklose.","locale":"lt_LT"},

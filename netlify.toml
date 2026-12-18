@@ -149,3 +149,14 @@
   from = "/cs/"
   to = "/cs/index.html"
   status = 200
+
+# Romanian direct entries and refreshes.
+[[redirects]]
+  from = "/ro"
+  to = "/ro/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/ro/"
+  to = "/ro/index.html"
+  status = 200

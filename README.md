@@ -95,3 +95,7 @@ Węgierski (`hu`) jest dostępny pod `/hu/` oraz przez `?lang=hu`. Budowanie two
 ## Wersja czeska
 
 Czeski (`cs`) jest dostępny pod `/cs/` oraz przez `?lang=cs`. Budowanie tworzy `cs/index.html` z czeskimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila.
+
+## Wersja rumuńska
+
+Rumuński (`ro`) jest dostępny pod `/ro/` oraz przez `?lang=ro`. Budowanie tworzy `ro/index.html` z rumuńskimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila.
