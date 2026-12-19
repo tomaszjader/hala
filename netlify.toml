@@ -160,3 +160,14 @@
   from = "/ro/"
   to = "/ro/index.html"
   status = 200
+
+# Croatian direct entries and refreshes.
+[[redirects]]
+  from = "/hr"
+  to = "/hr/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/hr/"
+  to = "/hr/index.html"
+  status = 200

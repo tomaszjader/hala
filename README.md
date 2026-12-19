@@ -99,3 +99,7 @@ Czeski (`cs`) jest dostępny pod `/cs/` oraz przez `?lang=cs`. Budowanie tworzy 
 ## Wersja rumuńska
 
 Rumuński (`ro`) jest dostępny pod `/ro/` oraz przez `?lang=ro`. Budowanie tworzy `ro/index.html` z rumuńskimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila.
+
+## Wersja chorwacka
+
+Chorwacki (`hr`) jest dostępny pod `/hr/` oraz przez `?lang=hr`. Budowanie tworzy `hr/index.html` z chorwackimi metadanymi dla GitHub Pages i Netlify. Wersja obejmuje treść strony, formularz i szkic e-maila.
